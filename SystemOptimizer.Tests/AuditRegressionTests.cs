@@ -135,6 +135,14 @@ public class AuditRegressionTests
             // Verify FileRecoveryResource restores a ReadOnly file cleanly
             string targetFile = Path.Combine(tempRoot, "sample.cfg");
             File.WriteAllText(targetFile, "original-content");
+            // Windows gives files made by an elevated process to the Administrators group; recovery accepts only the user's own files.
+            using (var user = System.Security.Principal.WindowsIdentity.GetCurrent())
+            {
+                var info = new FileInfo(targetFile);
+                var security = info.GetAccessControl();
+                security.SetOwner(user.User!);
+                info.SetAccessControl(security);
+            }
             File.SetAttributes(targetFile, FileAttributes.ReadOnly);
 
             var resource = new FileRecoveryResource("cfg", targetFile);
