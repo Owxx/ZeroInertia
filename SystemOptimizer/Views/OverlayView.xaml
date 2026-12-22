@@ -1,0 +1,745 @@
+<UserControl x:Class="SystemOptimizer.Views.OverlayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:components="clr-namespace:SystemOptimizer.Components"
+             Background="{DynamicResource BgPrimary}">
+    <UserControl.Resources>
+        <Style x:Key="PreviewPillBorder" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource BgTertiary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Padding" Value="9,5"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+        <Style x:Key="PreviewMonoVal" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+        </Style>
+        <Style x:Key="PreviewUnitSuffix" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="9"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+            <Setter Property="Margin" Value="2,0,0,1"/>
+        </Style>
+        <Style x:Key="AccentSwatchButton" TargetType="Button">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Ring"
+                                Background="Transparent"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="2"
+                                CornerRadius="999"
+                                Padding="3">
+                            <Ellipse Fill="{TemplateBinding Background}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Ring" Property="Background" Value="{DynamicResource BgHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource BorderFocus}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24,20,24,28">
+
+            <!-- PAGE HEADER -->
+            <TextBlock Text="OVERLAY STUDIO"
+                       Style="{StaticResource HeadingLarge}"
+                       Foreground="{DynamicResource TextPrimary}"
+                       Margin="0,0,0,6"/>
+            <TextBlock Text="Customize the Zero Inertia in-game telemetry overlay across Simple pill gauges, Complex hardware matrix, or Compact strip with live native Windows sensors."
+                       Style="{StaticResource Body}"
+                       Foreground="{DynamicResource TextSecondary}"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,20"/>
+
+            <!-- LIVE INTERACTIVE PREVIEW STAGE -->
+            <Border Background="{DynamicResource BgSecondary}"
+                    BorderBrush="{DynamicResource BorderActive}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource RadiusLarge}"
+                    Padding="20,16"
+                    Margin="0,0,0,24">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Status Header -->
+                    <Grid Grid.Row="0" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Ellipse x:Name="PreviewEngineDot" Grid.Column="0" Width="8" Height="8" Fill="{DynamicResource TextTertiary}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="PreviewEngineStatus"
+                                       Grid.Column="1"
+                                       Text="ETW FPS Engine: Ready (toggle overlay on to trace DXGI/D3D9 frames)"
+                                       Style="{StaticResource Caption}"
+                                       Foreground="{DynamicResource TextSecondary}"
+                                       TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                        <TextBlock x:Name="PreviewPositionLabel"
+                                   Grid.Column="1"
+                                   Text="SIMPLE · TOP RIGHT · 100% · 88%"
+                                   Style="{StaticResource Mono}"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource TextTertiary}"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- Stylized Game Viewport Preview -->
+                    <Border Grid.Row="1"
+                            Background="{DynamicResource BgPrimary}"
+                            BorderBrush="{DynamicResource BorderSubtle}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource RadiusMedium}"
+                            MinHeight="230"
+                            Padding="16"
+                            ClipToBounds="True">
+                        <Grid>
+                            <TextBlock Text="LIVE HUD LAYOUT PREVIEW"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextTertiary}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Opacity="0.40"
+                                       IsHitTestVisible="False"/>
+
+                            <Border x:Name="PreviewHudFrame"
+                                    Background="{DynamicResource BgSecondary}"
+                                    BorderBrush="{DynamicResource AccentPrimary}"
+                                    BorderThickness="1.5"
+                                    CornerRadius="12"
+                                    Padding="10,8"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top">
+                                <Border.LayoutTransform>
+                                    <ScaleTransform x:Name="PreviewScaleTransform" ScaleX="1" ScaleY="1"/>
+                                </Border.LayoutTransform>
+                                <StackPanel>
+                                    <!-- Header Micro-Bar -->
+                                    <Grid x:Name="PreviewHeaderBar" Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Ellipse x:Name="PreviewCardDot" Grid.Column="0" Width="6" Height="6" Fill="{DynamicResource TextTertiary}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <TextBlock x:Name="PreviewProcText" Grid.Column="1" Text="Waiting for 3D game" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" TextTrimming="CharacterEllipsis" MaxWidth="165" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <!-- PREVIEW MODE 1: SIMPLE PILLS + RINGS -->
+                                    <StackPanel x:Name="PreviewSimplePanel" Width="204">
+                                        <Border x:Name="PreviewSimpleFpsPill" Style="{StaticResource PreviewPillBorder}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="42"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="FPS" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="PreviewSimpleFpsSub" Grid.Column="1" Text="1% --" FontFamily="Consolas" FontSize="9" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="PreviewSimpleFpsVal" Grid.Column="2" Text="IDLE" FontFamily="Consolas" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource AccentPrimary}" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                        <Border x:Name="PreviewSimpleGpuPill" Style="{StaticResource PreviewPillBorder}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="42"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="GPU" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                                <components:MiniRingGauge x:Name="PreviewSimpleGpuRing" Grid.Column="1" RingSize="19" StrokeThickness="2.6" Margin="2,0,8,0"/>
+                                                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="PreviewSimpleGpuVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                                    <TextBlock x:Name="PreviewSimpleGpuUnit" Text="°C" Style="{StaticResource PreviewUnitSuffix}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                        <Border x:Name="PreviewSimpleCpuPill" Style="{StaticResource PreviewPillBorder}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="42"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="CPU" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                                <components:MiniRingGauge x:Name="PreviewSimpleCpuRing" Grid.Column="1" RingSize="19" StrokeThickness="2.6" Margin="2,0,8,0"/>
+                                                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="PreviewSimpleCpuVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                                    <TextBlock x:Name="PreviewSimpleCpuUnit" Text="°C" Style="{StaticResource PreviewUnitSuffix}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                        <Border x:Name="PreviewSimpleRamPill" Style="{StaticResource PreviewPillBorder}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="42"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="RAM" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                                <components:MiniRingGauge x:Name="PreviewSimpleRamRing" Grid.Column="1" RingSize="19" StrokeThickness="2.6" Margin="2,0,8,0"/>
+                                                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="PreviewSimpleRamVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                                    <TextBlock x:Name="PreviewSimpleRamUnit" Text="GB" Style="{StaticResource PreviewUnitSuffix}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                        <Border x:Name="PreviewSimpleDiskNetPill" Style="{StaticResource PreviewPillBorder}" Visibility="Collapsed">
+                                            <TextBlock x:Name="PreviewSimpleDiskNetText" Text="DISK -- · NET --" FontFamily="Consolas" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- PREVIEW MODE 2: COMPLEX PRO HARDWARE MATRIX -->
+                                    <Grid x:Name="PreviewComplexPanel" Visibility="Collapsed">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="44"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock x:Name="PrevCplxGpuLbl" Grid.Row="0" Grid.Column="0" Text="GPU" FontFamily="Consolas" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource AccentPrimary}" Margin="0,0,8,2"/>
+                                        <StackPanel x:Name="PrevCplxGpuTempCell" Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,0,10,2" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxGpuTempVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                            <TextBlock x:Name="PrevCplxGpuTempUnit" Text="°C" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+                                        <StackPanel x:Name="PrevCplxGpuUtilCell" Grid.Row="0" Grid.Column="2" Orientation="Horizontal" Margin="0,0,10,2" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxGpuUtilVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                            <TextBlock Text="%" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+                                        <StackPanel x:Name="PrevCplxGpuClockCell" Grid.Row="0" Grid.Column="3" Orientation="Horizontal" Margin="0,0,10,2" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxGpuClockVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                            <TextBlock Text="MHz" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+                                        <StackPanel x:Name="PrevCplxGpuPowerCell" Grid.Row="0" Grid.Column="4" Orientation="Horizontal" Margin="0,0,0,2" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxGpuPowerVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                            <TextBlock Text="W" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+
+                                        <TextBlock x:Name="PrevCplxMemLbl" Grid.Row="1" Grid.Column="0" Text="MEM" FontFamily="Consolas" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource AccentPrimary}" Margin="0,0,8,2"/>
+                                        <StackPanel x:Name="PrevCplxMemCell" Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,0,10,2" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxMemVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                            <TextBlock x:Name="PrevCplxMemUnit" Text="MB" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+
+                                        <TextBlock x:Name="PrevCplxCpuLbl" Grid.Row="2" Grid.Column="0" Text="CPU" FontFamily="Consolas" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource StatusInfo}" Margin="0,0,8,2"/>
+                                        <StackPanel x:Name="PrevCplxCpuTempCell" Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,0,10,2" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxCpuTempVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                            <TextBlock x:Name="PrevCplxCpuTempUnit" Text="°C" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+                                        <StackPanel x:Name="PrevCplxCpuUtilCell" Grid.Row="2" Grid.Column="2" Orientation="Horizontal" Margin="0,0,10,2" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxCpuUtilVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                            <TextBlock Text="%" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+                                        <StackPanel x:Name="PrevCplxCpuClockCell" Grid.Row="2" Grid.Column="3" Orientation="Horizontal" Margin="0,0,10,2" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxCpuClockVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                            <TextBlock Text="MHz" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+                                        <StackPanel x:Name="PrevCplxCpuPowerCell" Grid.Row="2" Grid.Column="4" Orientation="Horizontal" Margin="0,0,0,2" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxCpuPowerVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                            <TextBlock Text="W" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+
+                                        <TextBlock x:Name="PrevCplxRamLbl" Grid.Row="3" Grid.Column="0" Text="RAM" FontFamily="Consolas" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource StatusInfo}" Margin="0,0,8,2"/>
+                                        <StackPanel x:Name="PrevCplxRamCell" Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,0,10,2" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxRamVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                            <TextBlock x:Name="PrevCplxRamUnit" Text="GB" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+                                        <StackPanel x:Name="PrevCplxRamUtilCell" Grid.Row="3" Grid.Column="2" Orientation="Horizontal" Margin="0,0,10,2" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxRamUtilVal" Text="--" Style="{StaticResource PreviewMonoVal}"/>
+                                            <TextBlock Text="%" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+
+                                        <TextBlock x:Name="PrevCplxApiLbl" Grid.Row="4" Grid.Column="0" Text="FPS" FontFamily="Consolas" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource OverlayFpsAccent}" Margin="0,0,8,0"/>
+                                        <StackPanel x:Name="PrevCplxFpsCell" Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="0,0,10,0" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="PrevCplxFpsVal" Text="IDLE" Style="{StaticResource PreviewMonoVal}" FontSize="14"/>
+                                            <TextBlock Text="FPS" Style="{StaticResource PreviewUnitSuffix}"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="PrevCplxLowVal" Grid.Row="4" Grid.Column="2" Text="1% --" FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Bottom" Margin="0,0,10,1"/>
+                                        <TextBlock x:Name="PrevCplxFtVal" Grid.Row="4" Grid.Column="3" Text="-- ms" FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Bottom" Margin="0,0,10,1"/>
+
+                                        <TextBlock x:Name="PrevCplxIoLbl" Grid.Row="5" Grid.Column="0" Text="I/O" FontFamily="Consolas" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,2,8,0" Visibility="Collapsed"/>
+                                        <TextBlock x:Name="PrevCplxIoVal" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="4" Text="DISK -- · NET --" FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0" Visibility="Collapsed"/>
+                                    </Grid>
+
+                                    <!-- PREVIEW MODE 3: COMPACT STRIP -->
+                                    <StackPanel x:Name="PreviewStripPanel" Orientation="Horizontal" Visibility="Collapsed">
+                                        <Ellipse x:Name="PreviewBarDot" Width="6" Height="6" Fill="{DynamicResource TextTertiary}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock x:Name="PreviewBarText"
+                                                   Text="FPS IDLE  ·  1% --  ·  GPU --  ·  CPU --  ·  RAM --"
+                                                   Style="{StaticResource Mono}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                    </StackPanel>
+
+                                    <!-- Shared Frametime Sparkline Preview -->
+                                    <Border x:Name="PreviewFtBar" Background="{DynamicResource BgPrimary}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="4" Height="18" Margin="0,6,0,0" ClipToBounds="True">
+                                        <Grid>
+                                            <Line X1="0" Y1="9" X2="220" Y2="9" Stroke="{DynamicResource BorderMuted}" StrokeDashArray="3 3" StrokeThickness="1"/>
+                                            <Polyline x:Name="PreviewFtPolyline" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.3" StrokeLineJoin="Round"/>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- MASTER CONTROLS -->
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="OVERLAY CONTROLS" Style="{StaticResource Label}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                <Button x:Name="ResetDefaultsBtn"
+                        Grid.Column="1"
+                        Content="RESET DEFAULTS"
+                        Style="{StaticResource GhostButton}"
+                        Margin="0"
+                        Padding="12,5"
+                        Click="ResetDefaults_Click"
+                        AutomationProperties.Name="Reset Overlay Preferences to Defaults"/>
+            </Grid>
+
+            <TextBlock x:Name="OverlayPersistenceText"
+                       Style="{StaticResource Caption}"
+                       Foreground="{DynamicResource StatusWarning}"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,10"
+                       Visibility="Collapsed"/>
+
+            <Border Background="{DynamicResource BgTertiary}" CornerRadius="{StaticResource RadiusMedium}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" Padding="16,14" Margin="0,0,0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center">
+                        <Path Data="{StaticResource Icon.Monitor}" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" Fill="Transparent" Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <TextBlock Text="Enable In-Game Telemetry Overlay" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/>
+                        <TextBlock Text="Shows the always-on-top HUD and starts native Windows ETW DXGI/D3D9 frame tracing" Style="{StaticResource Body}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <components:ToggleSwitch x:Name="MiniHudToggle" Grid.Column="2" VerticalAlignment="Center" Toggled="MiniHud_Toggled" AutomationProperties.Name="Enable In-Game Telemetry Overlay"/>
+                </Grid>
+            </Border>
+
+            <Border Background="{DynamicResource BgTertiary}" CornerRadius="{StaticResource RadiusMedium}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" Padding="16,14" Margin="0,0,0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center">
+                        <Path Data="{StaticResource Icon.Mouse}" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" Fill="Transparent" Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <TextBlock Text="Click-Through Lock (Pass Mouse Input to Game)" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/>
+                        <TextBlock Text="Locks the HUD in place so mouse clicks pass straight through into games. Unlock to drag or close directly." Style="{StaticResource Body}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <components:ToggleSwitch x:Name="ClickThroughToggle" Grid.Column="2" VerticalAlignment="Center" Toggled="ClickThrough_Toggled" AutomationProperties.Name="Click Through Lock"/>
+                </Grid>
+            </Border>
+
+            <Border Background="{DynamicResource BgTertiary}" CornerRadius="{StaticResource RadiusMedium}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" Padding="16,14" Margin="0,0,0,24">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center">
+                        <Path Data="{StaticResource Icon.Sliders}" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" Fill="Transparent" Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <TextBlock Text="High-Contrast Theme" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/>
+                        <TextBlock Text="Applies WCAG high-contrast surfaces across the studio and live overlay" Style="{StaticResource Body}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <components:ToggleSwitch x:Name="HighContrastToggle" Grid.Column="2" VerticalAlignment="Center" Toggled="HighContrast_Toggled" AutomationProperties.Name="High Contrast Theme"/>
+                </Grid>
+            </Border>
+
+            <!-- QUICK STUDIO PRESETS -->
+            <TextBlock Text="QUICK STUDIO PRESETS"
+                       Style="{StaticResource Label}"
+                       Foreground="{DynamicResource TextSecondary}"
+                       Margin="0,0,0,10"/>
+
+            <WrapPanel Margin="0,0,0,20">
+                <Border Margin="0,0,8,8">
+                    <Button x:Name="PresetMinimalPillBtn"
+                            Style="{StaticResource GhostButton}"
+                            Tag="MinimalPill"
+                            Margin="0"
+                            Click="QuickPreset_Click"
+                            ToolTip="Clean stacked pills with ring gauges (FPS, GPU, CPU, RAM)"
+                            AutomationProperties.Name="Apply Minimal Pill Preset">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path Data="{StaticResource Icon.Layers}" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" Fill="Transparent" Width="13" Height="13" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Minimal Pill (Sample 1)" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Border>
+                <Border Margin="0,0,8,8">
+                    <Button x:Name="PresetProMatrixBtn"
+                            Style="{StaticResource GhostButton}"
+                            Tag="ProMatrix"
+                            Margin="0"
+                            Click="QuickPreset_Click"
+                            ToolTip="Afterburner/RTSS-style full table with Temp, %, Clock, Power, and Frametime graph"
+                            AutomationProperties.Name="Apply Pro RTSS Matrix Preset">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path Data="{StaticResource Icon.Activity}" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" Fill="Transparent" Width="13" Height="13" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Pro RTSS Matrix (Sample 2)" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Border>
+                <Border Margin="0,0,0,8">
+                    <Button x:Name="PresetEsportsStripBtn"
+                            Style="{StaticResource GhostButton}"
+                            Tag="EsportsStrip"
+                            Margin="0"
+                            Click="QuickPreset_Click"
+                            ToolTip="Ultra-thin single-row esports bar"
+                            AutomationProperties.Name="Apply Esports Strip Preset">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path Data="{StaticResource Icon.Zap}" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" Fill="Transparent" Width="13" Height="13" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Esports Strip" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Border>
+            </WrapPanel>
+
+            <!-- OVERLAY MODE SELECTOR -->
+            <TextBlock Text="OVERLAY PRESET MODE"
+                       Style="{StaticResource Label}"
+                       Foreground="{DynamicResource TextSecondary}"
+                       Margin="0,0,0,10"/>
+
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <RadioButton x:Name="ModeSimple" Grid.Column="0" GroupName="HudMode" Margin="0"
+                             Content="Simple — Pill &amp; Ring Gauges (FPS, GPU, CPU, RAM)"
+                             Style="{StaticResource RadioCard}" Checked="LayoutMode_Checked" Tag="Simple"
+                             AutomationProperties.Name="Simple Mode"/>
+                <RadioButton x:Name="ModeComplex" Grid.Column="2" GroupName="HudMode" Margin="0"
+                             Content="Complex — Pro Hardware Matrix (Temp, %, MHz, W, API)"
+                             Style="{StaticResource RadioCard}" Checked="LayoutMode_Checked" Tag="Complex"
+                             AutomationProperties.Name="Complex Mode"/>
+                <RadioButton x:Name="ModeStrip" Grid.Column="4" GroupName="HudMode" Margin="0"
+                             Content="Compact Strip — Single-Row Esports Bar"
+                             Style="{StaticResource RadioCard}" Checked="LayoutMode_Checked" Tag="Strip"
+                             AutomationProperties.Name="Compact Strip Mode"/>
+            </Grid>
+
+            <!-- APPEARANCE, POSITION, OPACITY & SCALE -->
+            <TextBlock Text="APPEARANCE &amp; DISPLAY OPTIONS"
+                       Style="{StaticResource Label}"
+                       Foreground="{DynamicResource TextSecondary}"
+                       Margin="0,0,0,10"/>
+
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Card: Screen Corner, Backdrop & Accent -->
+                <Border Grid.Column="0" Background="{DynamicResource BgTertiary}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Padding="16,14">
+                    <StackPanel>
+                        <TextBlock Text="Screen Position" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,10"/>
+                        <UniformGrid Columns="2" Margin="0,0,0,16">
+                            <Border Margin="0,0,6,6">
+                                <Button x:Name="PosTopLeftBtn" Content="TOP LEFT" Style="{StaticResource GhostButton}" Margin="0" Tag="TopLeft" Click="PositionPreset_Click" AutomationProperties.Name="Snap HUD to Top Left"/>
+                            </Border>
+                            <Border Margin="6,0,0,6">
+                                <Button x:Name="PosTopRightBtn" Content="TOP RIGHT" Style="{StaticResource GhostButton}" Margin="0" Tag="TopRight" Click="PositionPreset_Click" AutomationProperties.Name="Snap HUD to Top Right"/>
+                            </Border>
+                            <Border Margin="0,6,6,0">
+                                <Button x:Name="PosBottomLeftBtn" Content="BOTTOM LEFT" Style="{StaticResource GhostButton}" Margin="0" Tag="BottomLeft" Click="PositionPreset_Click" AutomationProperties.Name="Snap HUD to Bottom Left"/>
+                            </Border>
+                            <Border Margin="6,6,0,0">
+                                <Button x:Name="PosBottomRightBtn" Content="BOTTOM RIGHT" Style="{StaticResource GhostButton}" Margin="0" Tag="BottomRight" Click="PositionPreset_Click" AutomationProperties.Name="Snap HUD to Bottom Right"/>
+                            </Border>
+                        </UniformGrid>
+
+                        <TextBlock Text="Backdrop Style" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,8"/>
+                        <RadioButton x:Name="BackdropGlass" GroupName="HudBackdrop" Content="Tinted Glass (Obsidian + Accent Ring)" Style="{StaticResource RadioCard}" Checked="BackdropStyle_Checked" Tag="Glass" AutomationProperties.Name="Tinted Glass Backdrop"/>
+                        <RadioButton x:Name="BackdropCard" GroupName="HudBackdrop" Content="Solid Obsidian Card" Style="{StaticResource RadioCard}" Checked="BackdropStyle_Checked" Tag="Card" AutomationProperties.Name="Solid Card Backdrop"/>
+                        <RadioButton x:Name="BackdropBorderless" GroupName="HudBackdrop" Content="Borderless Floating Scrim (RTSS Style)" Style="{StaticResource RadioCard}" Margin="0,0,0,16" Checked="BackdropStyle_Checked" Tag="Borderless" AutomationProperties.Name="Borderless Backdrop"/>
+
+                        <TextBlock Text="Accent Palette" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="AccentEmeraldBtn" Style="{StaticResource AccentSwatchButton}" Background="{DynamicResource SwatchEmerald}" Tag="Emerald" Click="AccentPreset_Click" Margin="0,0,10,0" ToolTip="Zero Inertia Emerald" AutomationProperties.Name="Emerald Accent"/>
+                            <Button x:Name="AccentCyanBtn" Style="{StaticResource AccentSwatchButton}" Background="{DynamicResource SwatchCyan}" Tag="Cyan" Click="AccentPreset_Click" Margin="0,0,10,0" ToolTip="Ice Cyan" AutomationProperties.Name="Cyan Accent"/>
+                            <Button x:Name="AccentAmberBtn" Style="{StaticResource AccentSwatchButton}" Background="{DynamicResource SwatchAmber}" Tag="Amber" Click="AccentPreset_Click" Margin="0,0,10,0" ToolTip="Solar Amber" AutomationProperties.Name="Amber Accent"/>
+                            <Button x:Name="AccentCrimsonBtn" Style="{StaticResource AccentSwatchButton}" Background="{DynamicResource SwatchCrimson}" Tag="Crimson" Click="AccentPreset_Click" Margin="0,0,10,0" ToolTip="Crimson Red" AutomationProperties.Name="Crimson Accent"/>
+                            <Button x:Name="AccentWhiteBtn" Style="{StaticResource AccentSwatchButton}" Background="{DynamicResource SwatchWhite}" Tag="White" Click="AccentPreset_Click" Margin="0" ToolTip="Monochrome White" AutomationProperties.Name="White Accent"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Right Card: Opacity, Scale & Display Units -->
+                <Border Grid.Column="2" Background="{DynamicResource BgTertiary}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Padding="16,14">
+                    <StackPanel>
+                        <TextBlock Text="Opacity &amp; Scale" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,10"/>
+
+                        <Grid Margin="0,0,0,4">
+                            <TextBlock Text="Background Opacity (0% transparent for Borderless)" Style="{StaticResource Body}" Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBlock x:Name="OpacityValueText" Text="88%" Style="{StaticResource Mono}" Foreground="{DynamicResource AccentPrimary}" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <Slider x:Name="OpacitySlider"
+                                Style="{StaticResource DarkSlider}"
+                                Minimum="0" Maximum="100" Value="88"
+                                TickFrequency="4" IsSnapToTickEnabled="True"
+                                Margin="0,0,0,12"
+                                ValueChanged="OpacitySlider_ValueChanged"
+                                LostMouseCapture="Slider_CommitSave"
+                                KeyUp="Slider_CommitKeySave"
+                                AutomationProperties.Name="HUD Background Opacity"/>
+
+                        <Grid Margin="0,0,0,4">
+                            <TextBlock Text="HUD Scale" Style="{StaticResource Body}" Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBlock x:Name="ScaleValueText" Text="100%" Style="{StaticResource Mono}" Foreground="{DynamicResource AccentPrimary}" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <Slider x:Name="ScaleSlider"
+                                Style="{StaticResource DarkSlider}"
+                                Minimum="80" Maximum="140" Value="100"
+                                TickFrequency="5" IsSnapToTickEnabled="True"
+                                Margin="0,0,0,16"
+                                ValueChanged="ScaleSlider_ValueChanged"
+                                LostMouseCapture="Slider_CommitSave"
+                                KeyUp="Slider_CommitKeySave"
+                                AutomationProperties.Name="HUD Scale"/>
+
+                        <TextBlock Text="Formatting &amp; Units" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,10"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Color-Coded Hardware Labels" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglColorLabels" Grid.Column="1" IsChecked="True" VerticalAlignment="Center" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Color Coded Labels"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Circular Ring Gauges (Simple Mode)" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglRings" Grid.Column="1" IsChecked="True" VerticalAlignment="Center" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show Circular Ring Gauges"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Temperature Units in Fahrenheit (°F)" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglFahrenheit" Grid.Column="1" VerticalAlignment="Center" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Use Fahrenheit Units"/>
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Memory &amp; VRAM Units in Megabytes (MB)" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglMegabytes" Grid.Column="1" VerticalAlignment="Center" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show Memory in Megabytes"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- METRIC MATRIX & COMPLEX COLUMNS -->
+            <TextBlock Text="CUSTOMIZABLE METRICS &amp; COMPLEX COLUMNS"
+                       Style="{StaticResource Label}"
+                       Foreground="{DynamicResource TextSecondary}"
+                       Margin="0,0,0,10"/>
+
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Card: Metric Rows -->
+                <Border Grid.Column="0" Background="{DynamicResource BgTertiary}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Padding="16,14">
+                    <StackPanel>
+                        <TextBlock Text="Visible Metric Rows" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,12"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Live FPS &amp; Graphics API (ETW DXGI / D3D9)" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglFps" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show FPS Counter"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="1% Low FPS &amp; Frametime (ms)" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglOnePct" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show 1 Percent Low"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Frametime Graph (0–33.3 ms)" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglFtGraph" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show Frametime Graph"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="GPU Telemetry Row" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglGpu" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show GPU Row"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="VRAM Memory Row (Complex)" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglVram" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show VRAM Row"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="CPU Telemetry Row" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglCpu" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show CPU Row"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="System RAM Usage Row" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglRam" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show RAM Row"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Disk &amp; Network Activity Row" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglDiskNet" Grid.Column="1" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show Disk and Network"/>
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Active Game Process Header" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglProcess" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show Active Game Process"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Right Card: Complex Detail Columns + Sensor Honesty -->
+                <Border Grid.Column="2" Background="{DynamicResource BgTertiary}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Padding="16,14">
+                    <StackPanel>
+                        <TextBlock Text="Complex Matrix Columns" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,12"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Temperatures (°C / °F)" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglColTemp" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show Temperatures Column"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Utilization Percentage (%)" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglColUtil" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show Utilization Column"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Clock Frequency (MHz)" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglColClock" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show Clocks Column"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,18">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Power Draw (W)" VerticalAlignment="Center" Style="{StaticResource Body}" Foreground="{DynamicResource TextPrimary}"/>
+                            <components:ToggleSwitch x:Name="TglColPower" Grid.Column="1" IsChecked="True" Toggled="OptionToggle_Toggled" AutomationProperties.Name="Show Power Draw Column"/>
+                        </Grid>
+
+                        <Border Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="12,10">
+                            <StackPanel>
+                                <TextBlock Text="NATIVE SENSOR SOURCES" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentPrimary}" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="HardwareSourceNote"
+                                           Text="FPS &amp; 1% Low via ETW DXGI/D3D9 · CPU MHz and power via Windows performance counters · GPU Temp/Clocks/Power via NVIDIA SMI or WDDM counters. CPU temperature is the motherboard zone near the CPU, not the CPU package sensor. Unavailable sensors display '--'."
+                                           Style="{StaticResource Caption}"
+                                           Foreground="{DynamicResource TextSecondary}"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- COMPATIBILITY & LAYOUT SUMMARY -->
+            <TextBlock Text="GAME COMPATIBILITY &amp; LAYOUT SUMMARY"
+                       Style="{StaticResource Label}"
+                       Foreground="{DynamicResource TextSecondary}"
+                       Margin="0,0,0,10"/>
+
+            <Border Background="{DynamicResource BgTertiary}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Padding="16,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <TextBlock Text="No-Injection Borderless Overlay + Layout Summary" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/>
+                        <TextBlock Text="Zero Inertia reads real DirectX frame presents via Windows ETW with zero DLL injection. Use Borderless Fullscreen or Windowed mode in games to keep the overlay visible. The layout summary is a plain text list of your overlay settings."
+                                   Style="{StaticResource Body}"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <Button x:Name="BtnExport"
+                            Grid.Column="1"
+                            Content="SAVE SUMMARY (.TXT)"
+                            Style="{StaticResource GhostButton}"
+                            MinWidth="156"
+                            Margin="0"
+                            VerticalAlignment="Center"
+                            Click="BtnExport_Click"
+                            AutomationProperties.Name="Save Overlay Layout Summary"/>
+                </Grid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

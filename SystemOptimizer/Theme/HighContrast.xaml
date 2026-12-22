@@ -1,0 +1,59 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         ZERO INERTIA — HIGH CONTRAST ACCESSIBILITY TOKENS
+         Calibrated WCAG AAA contrast without blinding #FFFFFF jailbars
+         or white-on-white ToggleSwitch collisions.
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- ── BACKGROUND PALETTE (High Contrast) ──────────────────────── -->
+    <SolidColorBrush x:Key="BgPrimary"    Color="#050505" po:Freeze="True"/>
+    <SolidColorBrush x:Key="BgSecondary"  Color="#0C0C0C" po:Freeze="True"/>
+    <SolidColorBrush x:Key="BgTertiary"   Color="#121212" po:Freeze="True"/>
+    <SolidColorBrush x:Key="BgInput"      Color="#161616" po:Freeze="True"/>
+    <SolidColorBrush x:Key="BgHover"      Color="#222222" po:Freeze="True"/>
+    <SolidColorBrush x:Key="BgElevated"   Color="#1A1A1A" po:Freeze="True"/>
+
+    <!-- ── BORDER PALETTE ──────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="BorderSubtle"  Color="#555555" po:Freeze="True"/>
+    <SolidColorBrush x:Key="BorderMuted"   Color="#666666" po:Freeze="True"/>
+    <SolidColorBrush x:Key="BorderActive"  Color="#888888" po:Freeze="True"/>
+    <SolidColorBrush x:Key="BorderFocus"   Color="#00FF88" po:Freeze="True"/>
+
+    <!-- ── ACCENT PALETTE ──────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="AccentPrimary" Color="#00FF88" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AccentDim"     Color="#1A3826" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AccentHover"   Color="#33FF9F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AccentPressed" Color="#00CC6A" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AccentPrimaryTranslucent" Color="#3300FF88" po:Freeze="True"/>
+    <Color x:Key="AccentPrimaryColor">#00FF88</Color>
+    <Color x:Key="AccentDimColor">#1A3826</Color>
+
+    <!-- ── TEXT PALETTE ────────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="TextPrimary"   Color="#FFFFFF" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#D4D4D4" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TextTertiary"  Color="#A8A8A8" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TextDisabled"  Color="#5A5A5A" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TextOnAccent"  Color="#000000" po:Freeze="True"/>
+
+    <!-- ── SEMANTIC COLORS ─────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="StatusError"   Color="#FF4D4D" po:Freeze="True"/>
+    <SolidColorBrush x:Key="StatusWarning" Color="#FFCC00" po:Freeze="True"/>
+    <SolidColorBrush x:Key="StatusSuccess" Color="#00FF88" po:Freeze="True"/>
+    <SolidColorBrush x:Key="StatusInfo"    Color="#38BDF8" po:Freeze="True"/>
+    <Color x:Key="StatusErrorColor">#FF4D4D</Color>
+    <Color x:Key="StatusWarningColor">#FFCC00</Color>
+
+    <!-- ── OVERLAY & SWATCH TOKENS ─────────────────────────────────── -->
+    <SolidColorBrush x:Key="OverlayScrim"     Color="#CC000000" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OverlayFpsAccent" Color="#FF85C8"   po:Freeze="True"/>
+    <SolidColorBrush x:Key="OverlayCpuAccent" Color="#7DD3FC"   po:Freeze="True"/>
+    <SolidColorBrush x:Key="SwatchEmerald"    Color="#00FF88"   po:Freeze="True"/>
+    <SolidColorBrush x:Key="SwatchCyan"       Color="#38BDF8"   po:Freeze="True"/>
+    <SolidColorBrush x:Key="SwatchAmber"      Color="#FFCC00"   po:Freeze="True"/>
+    <SolidColorBrush x:Key="SwatchCrimson"    Color="#FF4D4D"   po:Freeze="True"/>
+    <SolidColorBrush x:Key="SwatchWhite"      Color="#FFFFFF"   po:Freeze="True"/>
+
+</ResourceDictionary>

@@ -1,0 +1,35 @@
+# Push a tag such as v1.0.0 to build the release files. The release stays a draft until you publish it on GitHub.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Check that the tag matches the app version
+        shell: powershell
+        run: |
+          $version = ([xml](Get-Content SystemOptimizer/SystemOptimizer.csproj -Raw)).SelectSingleNode('/Project/PropertyGroup/Version').InnerText
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match app version $version." }
+      - name: Build, test and package
+        shell: powershell
+        run: ./scripts/Build-Release.ps1 -RequireInstaller
+      - name: Create the draft release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = Get-ChildItem dist -File | Where-Object { $_.Name -like 'ZeroInertia-v*' } | ForEach-Object { $_.FullName }
+          gh release create $env:GITHUB_REF_NAME $files --draft --title "Zero Inertia $env:GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md
+          if ($LASTEXITCODE -ne 0) { throw "Creating the release failed." }

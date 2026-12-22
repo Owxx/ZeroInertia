@@ -1,0 +1,88 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         ZERO INERTIA — ICON REGISTRY
+         All icons as raw Geometry path data. Zero font dependencies.
+         Sourced from Lucide icon set, converted to WPF Geometry.
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- ── NAVIGATION ──────────────────────────────────────────────── -->
+    <Geometry x:Key="Icon.Dashboard">M3 3h7v9H3V3zm0 12h7v6H3v-6zm10-12h8v6h-8V3zm0 9h8v9h-8v-9z</Geometry>
+    <Geometry x:Key="Icon.Shield">M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z</Geometry>
+    <Geometry x:Key="Icon.Package">M16.5 9.4l-9-5.19M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12</Geometry>
+    <Geometry x:Key="Icon.Network">M12 20h.01M5 12.859A7 7 0 0119 12.859M8.5 16.429a4 4 0 017 0</Geometry>
+    <Geometry x:Key="Icon.Robot">M12 8V4H8M2 14h2M20 14h2M15 13a1 1 0 100 2 1 1 0 000-2zM9 13a1 1 0 100 2 1 1 0 000-2zM6 18h12M6 7h12a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V9a2 2 0 012-2z</Geometry>
+    <Geometry x:Key="Icon.Settings">M12.22 2h-.44a2 2 0 00-2 2v.18a2 2 0 01-1 1.73l-.43.25a2 2 0 01-2 0l-.15-.08a2 2 0 00-2.73.73l-.22.38a2 2 0 00.73 2.73l.15.1a2 2 0 011 1.72v.51a2 2 0 01-1 1.74l-.15.09a2 2 0 00-.73 2.73l.22.38a2 2 0 002.73.73l.15-.08a2 2 0 012 0l.43.25a2 2 0 011 1.73V20a2 2 0 002 2h.44a2 2 0 002-2v-.18a2 2 0 011-1.73l.43-.25a2 2 0 012 0l.15.08a2 2 0 002.73-.73l.22-.39a2 2 0 00-.73-2.73l-.15-.08a2 2 0 01-1-1.74v-.5a2 2 0 011-1.74l.15-.09a2 2 0 00.73-2.73l-.22-.38a2 2 0 00-2.73-.73l-.15.08a2 2 0 01-2 0l-.43-.25a2 2 0 01-1-1.73V4a2 2 0 00-2-2z M12 15a3 3 0 100-6 3 3 0 000 6z</Geometry>
+
+    <!-- ── ACTIONS ─────────────────────────────────────────────────── -->
+    <Geometry x:Key="Icon.Play">M5 3l14 9-14 9V3z</Geometry>
+    <Geometry x:Key="Icon.Pause">M6 4h4v16H6V4zm8 0h4v16h-4V4z</Geometry>
+    <Geometry x:Key="Icon.Refresh">M1 4v6h6M23 20v-6h-6 M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15</Geometry>
+    <Geometry x:Key="Icon.Download">M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3</Geometry>
+    <Geometry x:Key="Icon.Trash">M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2 M10 11v6M14 11v6</Geometry>
+    <Geometry x:Key="Icon.Search">M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.35-4.35</Geometry>
+    <Geometry x:Key="Icon.Filter">M22 3H2l8 9.46V19l4 2v-8.54L22 3z</Geometry>
+    <Geometry x:Key="Icon.Export">M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12</Geometry>
+    <Geometry x:Key="Icon.Import">M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3</Geometry>
+    <Geometry x:Key="Icon.Copy">M20 9h-9a2 2 0 00-2 2v9a2 2 0 002 2h9a2 2 0 002-2v-9a2 2 0 00-2-2z M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1</Geometry>
+
+    <!-- ── STATUS ──────────────────────────────────────────────────── -->
+    <Geometry x:Key="Icon.CheckCircle">M22 11.08V12a10 10 0 11-5.93-9.14 M22 4L12 14.01l-3-3</Geometry>
+    <Geometry x:Key="Icon.AlertTriangle">M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z M12 9v4M12 17h.01</Geometry>
+    <Geometry x:Key="Icon.XCircle">M12 22a10 10 0 100-20 10 10 0 000 20z M15 9l-6 6M9 9l6 6</Geometry>
+    <Geometry x:Key="Icon.Clock">M12 22a10 10 0 100-20 10 10 0 000 20z M12 6v6l4 2</Geometry>
+    <Geometry x:Key="Icon.Zap">M13 2L3 14h9l-1 8 10-12h-9l1-8z</Geometry>
+    <Geometry x:Key="Icon.Info">M12 22a10 10 0 100-20 10 10 0 000 20z M12 16v-4M12 8h.01</Geometry>
+    <Geometry x:Key="Icon.Activity">M22 12h-4l-3 9L9 3l-3 9H2</Geometry>
+
+    <!-- ── HARDWARE ────────────────────────────────────────────────── -->
+    <Geometry x:Key="Icon.Cpu">M4 4h16v16H4V4zm2 2v12h12V6H6zm3 3h6v6H9V9z M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3</Geometry>
+    <Geometry x:Key="Icon.HardDrive">M22 12H2M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z M6 16h.01M10 16h.01</Geometry>
+    <Geometry x:Key="Icon.Wifi">M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01</Geometry>
+    <Geometry x:Key="Icon.Monitor">M2 3h20v14H2V3zm5 18h10M12 17v4</Geometry>
+    <Geometry x:Key="Icon.Thermometer">M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z</Geometry>
+    <Geometry x:Key="Icon.Memory">M6 19v-8a2 2 0 012-2h8a2 2 0 012 2v8M6 19h12M6 11V7M18 11V7M8 15h0M12 15h0M16 15h0</Geometry>
+    <Geometry x:Key="Icon.Gauge">M12 22a10 10 0 100-20 10 10 0 000 20z M14.31 8l-5.66 5.66M12 6v2</Geometry>
+
+    <!-- ── UI CHROME ───────────────────────────────────────────────── -->
+    <Geometry x:Key="Icon.ChevronRight">M9 18l6-6-6-6</Geometry>
+    <Geometry x:Key="Icon.ChevronDown">M6 9l6 6 6-6</Geometry>
+    <Geometry x:Key="Icon.ChevronLeft">M15 18l-6-6 6-6</Geometry>
+    <Geometry x:Key="Icon.Menu">M3 12h18M3 6h18M3 18h18</Geometry>
+    <Geometry x:Key="Icon.X">M18 6L6 18M6 6l12 12</Geometry>
+    <Geometry x:Key="Icon.Minimize">M8 12h8</Geometry>
+    <Geometry x:Key="Icon.Maximize">M3 3h18v18H3V3z</Geometry>
+    <Geometry x:Key="Icon.Restore">M8 3h13v13M3 8h13v13H3V8z</Geometry>
+    <Geometry x:Key="Icon.Pin">M12 17v5M9 10.76a2 2 0 01-1.11 1.79l-1.78.9A2 2 0 005 15.24V17h14v-1.76a2 2 0 00-1.11-1.79l-1.78-.9A2 2 0 0115 10.76V6h1V3H8v3h1v4.76z</Geometry>
+    <Geometry x:Key="Icon.MoreHorizontal">M12 13a1 1 0 100-2 1 1 0 000 2zM19 13a1 1 0 100-2 1 1 0 000 2zM5 13a1 1 0 100-2 1 1 0 000 2z</Geometry>
+    <Geometry x:Key="Icon.Terminal">M4 17l6-5-6-5M12 19h8</Geometry>
+    <Geometry x:Key="Icon.Power">M18.36 6.64a9 9 0 11-12.73 0M12 2v10</Geometry>
+
+    <!-- ── CATEGORIES, APPS & TWEAKS ──────────────────────────────── -->
+    <Geometry x:Key="Icon.Globe">M12 22a10 10 0 100-20 10 10 0 000 20z M2 12h20 M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z</Geometry>
+    <Geometry x:Key="Icon.MessageSquare">M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z</Geometry>
+    <Geometry x:Key="Icon.Code">M16 18l6-6-6-6 M8 6l-6 6 6 6</Geometry>
+    <Geometry x:Key="Icon.FileText">M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8</Geometry>
+    <Geometry x:Key="Icon.Gamepad">M6 11h4 M8 9v4 M15 12h.01 M18 10h.01 M17.32 5H6.68a4 4 0 00-3.98 3.6l-.6 6A3 3 0 005.08 18c1.1 0 2.08-.6 2.58-1.54L9 14h6l1.34 2.46A3 3 0 0018.92 18a3 3 0 002.98-3.4l-.6-6A4 4 0 0017.32 5z</Geometry>
+    <Geometry x:Key="Icon.Grid">M3 3h7v7H3V3z M14 3h7v7h-7V3z M14 14h7v7h-7v-7z M3 14h7v7H3v-7z</Geometry>
+    <Geometry x:Key="Icon.Film">M19.82 2H4.18A2.18 2.18 0 002 4.18v15.64A2.18 2.18 0 004.18 22h15.64A2.18 2.18 0 0022 19.82V4.18A2.18 2.18 0 0019.82 2z M7 2v20 M17 2v20 M2 12h20 M2 7h5 M2 17h5 M17 17h5 M17 7h5</Geometry>
+    <Geometry x:Key="Icon.Wrench">M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z</Geometry>
+    <Geometry x:Key="Icon.Server">M2 4a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2V4z M2 16a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z M6 6h.01 M6 18h.01</Geometry>
+    <Geometry x:Key="Icon.Lock">M5 11h14a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z M7 11V7a5 5 0 0110 0v4</Geometry>
+    <Geometry x:Key="Icon.EyeOff">M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94 M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19 M1 1l22 22</Geometry>
+    <Geometry x:Key="Icon.Sliders">M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6</Geometry>
+    <Geometry x:Key="Icon.Sparkles">M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z M5 3v4 M3 5h4 M19 17v4 M17 19h4</Geometry>
+    <Geometry x:Key="Icon.Mouse">M12 2a6 6 0 00-6 6v8a6 6 0 0012 0V8a6 6 0 00-6-6z M12 6v4</Geometry>
+    <Geometry x:Key="Icon.Keyboard">M2 6a2 2 0 012-2h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6z M6 8h.01 M10 8h.01 M14 8h.01 M18 8h.01 M6 12h.01 M10 12h.01 M14 12h.01 M18 12h.01 M7 16h10</Geometry>
+    <Geometry x:Key="Icon.Volume">M11 5L6 9H2v6h4l5 4V5z M15.54 8.46a5 5 0 010 7.07 M19.07 4.93a10 10 0 010 14.14</Geometry>
+    <Geometry x:Key="Icon.Battery">M18 10h-2V7a2 2 0 00-2-2H4a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-3h2v-4z M22 10v4</Geometry>
+    <Geometry x:Key="Icon.Moon">M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z</Geometry>
+    <Geometry x:Key="Icon.Layers">M12 2L2 7l10 5 10-5-10-5z M2 17l10 5 10-5 M2 12l10 5 10-5</Geometry>
+    <Geometry x:Key="Icon.History">M3 3v5h5 M3.05 13A9 9 0 106 5.3L3 8 M12 7v5l4 2</Geometry>
+    <Geometry x:Key="Icon.Folder">M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2v11z</Geometry>
+    <Geometry x:Key="Icon.BellOff">M13.73 21a2 2 0 01-3.46 0 M18.63 13A17.89 17.89 0 0118 8 M6.26 6.26A5.86 5.86 0 006 8c0 7-3 9-3 9h14 M18 8a6 6 0 00-9.33-5 M1 1l22 22</Geometry>
+    <Geometry x:Key="Icon.Printer">M6 9V2h12v7 M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2 M6 14h12v8H6v-8z</Geometry>
+    <Geometry x:Key="Icon.Layout">M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5z M3 9h18 M9 21V9</Geometry>
+
+</ResourceDictionary>

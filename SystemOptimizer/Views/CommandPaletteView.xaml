@@ -1,0 +1,144 @@
+<UserControl x:Class="SystemOptimizer.Views.CommandPaletteView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent"
+             Focusable="True">
+    <Border Background="{DynamicResource BgSecondary}"
+            BorderBrush="{DynamicResource BorderActive}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource RadiusLarge}"
+            Padding="16">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <TextBox x:Name="SearchBox" 
+                         Style="{StaticResource SearchInput}"
+                         Height="40" 
+                         FontSize="14" 
+                         Padding="34,8,12,8"
+                         VerticalContentAlignment="Center"
+                         TextChanged="SearchBox_TextChanged"
+                         PreviewKeyDown="SearchBox_PreviewKeyDown"
+                         AutomationProperties.Name="Command Palette Search"/>
+                <Path Data="{StaticResource Icon.Search}"
+                      Stroke="{DynamicResource TextTertiary}"
+                      StrokeThickness="1.5"
+                      Fill="Transparent"
+                      Width="14" Height="14"
+                      Stretch="Uniform"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Center"
+                      Margin="12,0,0,0"
+                      IsHitTestVisible="False"/>
+                <TextBlock x:Name="SearchPlaceholder"
+                           Text="Type a command, tweak, or view name..."
+                           Foreground="{DynamicResource TextTertiary}"
+                           FontSize="13"
+                           IsHitTestVisible="False"
+                           VerticalAlignment="Center"
+                           Margin="36,0,0,0"/>
+            </Grid>
+
+            <Border Grid.Row="1" Height="1" Margin="0,12,0,8" Background="{DynamicResource BorderSubtle}"/>
+
+            <Grid Grid.Row="2">
+                <ListBox x:Name="CommandList"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Foreground="{DynamicResource TextPrimary}"
+                         VirtualizingStackPanel.IsVirtualizing="True"
+                         VirtualizingStackPanel.VirtualizationMode="Recycling"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         SelectionChanged="CommandList_SelectionChanged"
+                         MouseDoubleClick="CommandList_MouseDoubleClick"
+                         AutomationProperties.Name="Available Commands">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="12,8"/>
+                            <Setter Property="Margin" Value="0,0,0,4"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderBrush" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="1"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Bd"
+                                                Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="{StaticResource RadiusMedium}"
+                                                Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource BgHover}"/>
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentDim}"/>
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentPrimary}"/>
+                                            </Trigger>
+                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BorderFocus}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0"
+                                        Background="{DynamicResource BgSecondary}"
+                                        BorderBrush="{DynamicResource BorderSubtle}"
+                                        BorderThickness="1"
+                                        CornerRadius="{StaticResource RadiusSmall}"
+                                        Width="26" Height="26"
+                                        Margin="0,0,10,0"
+                                        VerticalAlignment="Center">
+                                    <Path Data="{Binding IconGeometry}"
+                                          Stroke="{DynamicResource AccentPrimary}"
+                                          StrokeThickness="1.5"
+                                          Fill="Transparent"
+                                          Width="13" Height="13"
+                                          Stretch="Uniform"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}"/>
+                                    <TextBlock Text="{Binding Description}" Style="{StaticResource Caption}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel x:Name="EmptyCommandsCard" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16">
+                    <TextBlock Text="No Matching Commands" Style="{StaticResource HeadingSmall}" Foreground="{DynamicResource TextPrimary}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Try searching for a view, tweak name, or Windows panel." Style="{StaticResource Caption}" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Grid.Row="3"
+                       Text="Up/Down to select  ·  Enter to execute  ·  Esc to close"
+                       Style="{StaticResource Caption}"
+                       Foreground="{DynamicResource TextSecondary}"
+                       Margin="4,8,0,0"/>
+        </Grid>
+    </Border>
+</UserControl>

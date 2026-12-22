@@ -1,0 +1,30 @@
+# Local build and review outputs
+**/bin/
+**/obj/
+**/TestResults/
+.tools/
+.baseline/
+graphify-out/
+*.user
+*.suo
+
+# The legacy root artifact is not the current publish payload.
+/ZeroInertia.exe
+
+# Release files are built by GitHub Actions
+/dist/
+
+# Personal notes, machine paths and test logs stay on this PC
+/.claude/
+/AGENTS.md
+/MASTER_PLAN.md
+/MASTER_PROMPT.md
+/docs/evidence/
+/docs/IMPLEMENTATION_LOG.md
+/docs/REVIEW_IMPROVEMENTS.md
+/docs/STAGED_EXECUTION.md
+/docs/development/
+/docs/validation/
+/docs/IMPROVEMENT_PLAN.md
+/docs/contained-entrypoints.json
+/docs/feature-status.json

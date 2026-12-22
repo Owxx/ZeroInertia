@@ -1,0 +1,41 @@
+<Window x:Class="SystemOptimizer.Components.ConfirmationDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Confirmation" MinHeight="240" MaxHeight="560" Width="480"
+        SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        KeyboardNavigation.TabNavigation="Cycle"
+        FocusManager.FocusedElement="{Binding ElementName=CancelButton}">
+    <Border Background="{DynamicResource BgPrimary}"
+            BorderBrush="{DynamicResource BorderActive}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource RadiusLarge}"
+            Padding="24">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Draggable Header -->
+            <Border Grid.Row="0" Background="Transparent" MouseLeftButtonDown="Header_MouseLeftButtonDown" Margin="0,0,0,14" Cursor="SizeAll">
+                <TextBlock x:Name="DialogTitle" Text="CONFIRM ACTION" Style="{StaticResource HeadingLarge}" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Content -->
+            <ScrollViewer Grid.Row="1" MaxHeight="340" VerticalScrollBarVisibility="Auto">
+                <TextBlock x:Name="DialogMessage" Text="Are you sure?" Style="{StaticResource Body}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Border Margin="0,0,12,0">
+                    <Button x:Name="CancelButton" Content="CANCEL" IsCancel="True" Style="{StaticResource GhostButton}" MinWidth="104" Margin="0" VerticalAlignment="Center" Click="Cancel_Click" AutomationProperties.Name="Cancel Action"/>
+                </Border>
+                <Button x:Name="ConfirmButton" Content="PROCEED" Style="{StaticResource PrimaryButton}" MinWidth="104" Margin="0" VerticalAlignment="Center" Click="Confirm_Click" AutomationProperties.Name="Proceed With Action"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

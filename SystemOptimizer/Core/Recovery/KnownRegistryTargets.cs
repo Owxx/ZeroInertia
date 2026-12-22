@@ -1,0 +1,148 @@
+using Microsoft.Win32;
+using SystemOptimizer.Core.RegistryOperations;
+
+namespace SystemOptimizer.Core.Recovery;
+
+/// <summary>
+/// Allowlist for restore: every registry value a released version has written through a recoverable tweak.
+/// A record is restored from its own saved targets, so this list is what stops an edited record from writing anywhere else.
+/// Entries must stay here after a tweak changes or is removed, or older records can no longer be restored.
+/// </summary>
+internal static class KnownRegistryTargets
+{
+    private static readonly (RegistryHive Hive, string Key, string Value)[] Released =
+    [
+        (RegistryHive.CurrentUser, ClassicMenuTarget.Key, ""),
+        (RegistryHive.CurrentUser, @"Control Panel\Accessibility", "DynamicScrollbars"),
+        (RegistryHive.CurrentUser, @"Control Panel\Accessibility\StickyKeys", "Flags"),
+        (RegistryHive.CurrentUser, @"Control Panel\Desktop", "DragFullWindows"),
+        (RegistryHive.CurrentUser, @"Control Panel\Desktop", "MenuShowDelay"),
+        (RegistryHive.CurrentUser, @"Control Panel\Desktop", "UserPreferencesMask"),
+        (RegistryHive.CurrentUser, @"Control Panel\Desktop", "WindowArrangementActive"),
+        (RegistryHive.CurrentUser, @"Control Panel\Desktop\WindowMetrics", "MinAnimate"),
+        (RegistryHive.CurrentUser, @"Control Panel\Keyboard", "InitialKeyboardIndicators"),
+        (RegistryHive.CurrentUser, @"Control Panel\Keyboard", "KeyboardDelay"),
+        (RegistryHive.CurrentUser, @"Control Panel\Mouse", "MouseSpeed"),
+        (RegistryHive.CurrentUser, @"Control Panel\Mouse", "MouseThreshold1"),
+        (RegistryHive.CurrentUser, @"Control Panel\Mouse", "MouseThreshold2"),
+        (RegistryHive.CurrentUser, @"Software\Classes\CLSID\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}", "System.IsPinnedToNameSpaceTree"),
+        (RegistryHive.CurrentUser, @"Software\Classes\CLSID\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}", "System.IsPinnedToNameSpaceTree"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\GameBar", "AllowAutoGameMode"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Office\16.0\Outlook\Options\General", "HideNewOutlookToggle"),
+        (RegistryHive.CurrentUser, @"SOFTWARE\Microsoft\Office\16.0\Outlook\Preferences", "UseNewOutlook"),
+        (RegistryHive.CurrentUser, @"SOFTWARE\Microsoft\Terminal Server Client", "RdpLaunchConsentAccepted"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications", "GlobalUserDisabled"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "Hidden"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "HideFileExt"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "IsBatteryPercentageEnabled"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "LaunchTo"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "ListviewAlphaSelect"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "ListviewShadow"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "ShowTaskViewButton"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarAl"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarAnimations"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarDa"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarMn"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings", "TaskbarEndTask"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize", "StartupDelayInMSec"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects", "VisualFXSetting"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Policies\Explorer", "SettingsPageVisibility"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\PushNotifications", "ToastEnabled"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Search", "BingSearchEnabled"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Search", "SearchboxTaskbarMode"),
+        (RegistryHive.CurrentUser, @"SOFTWARE\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy", "01"),
+        (RegistryHive.CurrentUser, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AppsUseLightTheme"),
+        (RegistryHive.CurrentUser, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize", "SystemUsesLightTheme"),
+        (RegistryHive.CurrentUser, @"Software\Microsoft\Windows\DWM", "EnableAeroPeek"),
+        (RegistryHive.CurrentUser, @"SOFTWARE\Policies\Microsoft\Edge", "BackgroundModeEnabled"),
+        (RegistryHive.CurrentUser, @"SOFTWARE\Policies\Microsoft\Edge", "StartupBoostEnabled"),
+        (RegistryHive.CurrentUser, @"Software\Policies\Microsoft\Office\16.0\Outlook\Options\General", "DoNewOutlookAutoMigration"),
+        (RegistryHive.CurrentUser, @"Software\Policies\Microsoft\Office\16.0\Outlook\Preferences", "NewOutlookMigrationUserSetting"),
+        (RegistryHive.CurrentUser, @"Software\Policies\Microsoft\Windows\Explorer", "DisableNotificationCenter"),
+        (RegistryHive.CurrentUser, @"Software\Policies\Microsoft\Windows\Explorer", "DisableSearchBoxSuggestions"),
+        (RegistryHive.CurrentUser, @"Software\Policies\Microsoft\Windows\WindowsAI", "DisableAIDataAnalysis"),
+        (RegistryHive.CurrentUser, @"Software\Policies\Microsoft\Windows\WindowsCopilot", "TurnOffWindowsCopilot"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Microsoft\PolicyManager\current\device\Education", "IsEducationEnvironment"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Microsoft\PolicyManager\current\device\Start", "HideRecommendedSection"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Audio", "DisableProtectedAudioDG"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config", "DODownloadMode"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System", "VerboseStatus"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Microsoft\Windows\Dwm", "OverlayTestMode"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "BraveAIChatEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "BraveNewsDisabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "BraveP3AEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "BraveRewardsDisabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "BraveStatsPingEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "BraveTalkDisabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "BraveVPNDisabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "BraveWalletDisabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "MetricsReportingEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "SafeBrowsingExtendedReportingEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "TorDisabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\BraveSoftware\Brave", "UrlKeyedAnonymizedDataCollectionEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "AlternateErrorPagesEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "BackgroundModeEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "ConfigureDoNotTrack"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "DefaultBrowserSettingsCampaignEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "DiagnosticData"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "EdgeAssetDeliveryServiceEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "EdgeCollectionsEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "EdgeShoppingAssistantEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "HideFirstRunExperience"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "MicrosoftEdgeInsiderPromotionEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "PersonalizationReportingEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "ShowMicrosoftRewards"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "ShowRecommendationsEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "StartupBoostEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "UserFeedbackAllowed"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "WalletDonationEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge", "WebWidgetAllowed"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallBlocklist", "1"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\EdgeUpdate", "CreateDesktopShortcutDefault"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9", "ACSettingIndex"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\Client", "RedirectionWarningDialogVersion"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\CloudContent", "DisableWindowsConsumerFeatures"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization", "DODownloadMode"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\Device Metadata", "PreventDeviceMetadataFromNetwork"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\DriverSearching", "DontPromptForWindowsUpdate"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\DriverSearching", "DontSearchWindowsUpdate"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\DriverSearching", "DriverUpdateWizardWuSearchEnabled"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\Explorer", "HideRecommendedSection"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\Personalization", "NoLockScreen"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\System", "DisableAcrylicBackgroundOnLogon"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\System", "EnableActivityFeed"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\System", "PublishUserActivities"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\System", "UploadUserActivities"),
+        (RegistryHive.LocalMachine, @"Software\Policies\Microsoft\Windows\WindowsAI", "DisableAIDataAnalysis"),
+        (RegistryHive.LocalMachine, @"Software\Policies\Microsoft\Windows\WindowsCopilot", "TurnOffWindowsCopilot"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "DeferFeatureUpdates"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "DeferFeatureUpdatesPeriodInDays"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "DeferQualityUpdates"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "DeferQualityUpdatesPeriodInDays"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "ExcludeWUDriversInQualityUpdate"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU", "AUOptions"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU", "AUPowerManagement"),
+        (RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU", "NoAutoUpdate"),
+        (RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Control\CrashControl", "DisableEmoticon"),
+        (RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Control\CrashControl", "DisplayParameters"),
+        (RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8\3036241548", "EnabledState"),
+        (RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Control\FileSystem", "LongPathsEnabled"),
+        (RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Control\Power", "PlatformAoAcOverride"),
+        (RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Control\Session Manager", "DisableWpbtExecution"),
+        (RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Control\TimeZoneInformation", "RealTimeIsUniversal"),
+        (RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters", "DisabledComponents"),
+        (RegistryHive.Users, @".Default\Control Panel\Keyboard", "InitialKeyboardIndicators"),
+    ];
+
+    private static readonly Lazy<Dictionary<string, RegistryValueTarget>> ByRecoveryTarget = new(() =>
+    {
+        var targets = new Dictionary<string, RegistryValueTarget>(StringComparer.OrdinalIgnoreCase);
+        var current = Tweaks.CoreRegistryCatalog.AllSpecs.Concat(Tweaks.WinUtilCatalog.AllSpecs).SelectMany(s => s.Targets);
+        foreach (var target in Released.Select(t => new RegistryValueTarget(t.Hive, t.Key, t.Value, null)).Concat(current))
+            targets.TryAdd(target.RecoveryTarget, target);
+        return targets;
+    });
+
+    internal static RegistryValueTarget? Find(string recoveryTarget) =>
+        ByRecoveryTarget.Value.GetValueOrDefault(recoveryTarget);
+}

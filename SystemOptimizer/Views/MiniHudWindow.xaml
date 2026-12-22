@@ -1,0 +1,352 @@
+<Window x:Class="SystemOptimizer.Views.MiniHudWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:components="clr-namespace:SystemOptimizer.Components"
+        Title="Zero Inertia In-Game HUD"
+        SizeToContent="WidthAndHeight"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        MouseLeftButtonDown="Window_MouseDown"
+        AutomationProperties.Name="Zero Inertia In-Game Telemetry Overlay">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style x:Key="HudPillBorder" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource BgTertiary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="11,6"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+        <Style x:Key="HudMonoVal" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+        </Style>
+        <Style x:Key="HudUnitSuffix" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+            <Setter Property="Margin" Value="2,0,0,2"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="ScaleRoot">
+        <Grid.LayoutTransform>
+            <ScaleTransform x:Name="HudScaleTransform" ScaleX="1" ScaleY="1"/>
+        </Grid.LayoutTransform>
+
+        <Border x:Name="HudRootBorder"
+                Background="{DynamicResource BgSecondary}"
+                BorderBrush="{DynamicResource AccentPrimary}"
+                BorderThickness="1.5"
+                CornerRadius="12"
+                Padding="10,8">
+            <StackPanel>
+                <!-- Compact Header Micro-Bar (Visible when editable or showing Process Name) -->
+                <Grid x:Name="EditHeaderBar" Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Ellipse x:Name="FpsStateDot"
+                             Grid.Column="0"
+                             Width="7" Height="7"
+                             Fill="{DynamicResource TextTertiary}"
+                             VerticalAlignment="Center"
+                             Margin="0,0,6,0"/>
+                    <TextBlock x:Name="ProcessNameText"
+                               Grid.Column="1"
+                               Text="Waiting for 3D game"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextSecondary}"
+                               TextTrimming="CharacterEllipsis"
+                               MaxWidth="175"
+                               VerticalAlignment="Center"/>
+                    <Button x:Name="HudCloseBtn"
+                            Grid.Column="2"
+                            Style="{StaticResource CloseButton}"
+                            Width="18" Height="18"
+                            Margin="6,0,0,0"
+                            Click="CloseBtn_Click"
+                            ToolTip="Hide In-Game HUD"
+                            AutomationProperties.Name="Close In-Game HUD">
+                        <Path Data="M 0,0 L 7,7 M 0,7 L 7,0"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.2" Width="7" Height="7" Stretch="None"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+                </Grid>
+
+                <!-- ═══════════════════════════════════════════════════════════
+                     MODE 1: SIMPLE PILL STACK + RING GAUGES (Sample 1 Inspired)
+                     ═══════════════════════════════════════════════════════════ -->
+                <StackPanel x:Name="SimplePanel" Width="216">
+                    <!-- FPS Pill -->
+                    <Border x:Name="SimpleFpsPill" Style="{StaticResource HudPillBorder}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="SimpleFpsLabel" Grid.Column="0" Text="FPS" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="SimpleFpsSub" Grid.Column="1" Text="1% --" FontFamily="Consolas" FontSize="10" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="SimpleFpsVal" Grid.Column="2" Text="IDLE" FontFamily="Consolas" FontWeight="Bold" FontSize="17" Foreground="{DynamicResource AccentPrimary}" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- GPU Pill -->
+                    <Border x:Name="SimpleGpuPill" Style="{StaticResource HudPillBorder}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="SimpleGpuLabel" Grid.Column="0" Text="GPU" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                            <components:MiniRingGauge x:Name="SimpleGpuRing" Grid.Column="1" RingSize="22" StrokeThickness="3" Margin="2,0,8,0"/>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <TextBlock x:Name="SimpleGpuVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                                <TextBlock x:Name="SimpleGpuUnit" Text="°C" Style="{StaticResource HudUnitSuffix}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- CPU Pill -->
+                    <Border x:Name="SimpleCpuPill" Style="{StaticResource HudPillBorder}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="SimpleCpuLabel" Grid.Column="0" Text="CPU" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                            <components:MiniRingGauge x:Name="SimpleCpuRing" Grid.Column="1" RingSize="22" StrokeThickness="3" Margin="2,0,8,0"/>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <TextBlock x:Name="SimpleCpuVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                                <TextBlock x:Name="SimpleCpuUnit" Text="°C" Style="{StaticResource HudUnitSuffix}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- RAM Pill -->
+                    <Border x:Name="SimpleRamPill" Style="{StaticResource HudPillBorder}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="SimpleRamLabel" Grid.Column="0" Text="RAM" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                            <components:MiniRingGauge x:Name="SimpleRamRing" Grid.Column="1" RingSize="22" StrokeThickness="3" Margin="2,0,8,0"/>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <TextBlock x:Name="SimpleRamVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                                <TextBlock x:Name="SimpleRamUnit" Text="GB" Style="{StaticResource HudUnitSuffix}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Optional Disk/Net Pill -->
+                    <Border x:Name="SimpleDiskNetPill" Style="{StaticResource HudPillBorder}" Visibility="Collapsed">
+                        <Grid>
+                            <TextBlock x:Name="SimpleDiskNetText" Text="I/O -- · NET --" FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Optional Frametime Graph -->
+                    <Border x:Name="SimpleFrametimeSection"
+                            Background="{DynamicResource BgPrimary}"
+                            BorderBrush="{DynamicResource BorderSubtle}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Height="24"
+                            Margin="0,2,0,0"
+                            ClipToBounds="True">
+                        <Grid>
+                            <Line X1="0" Y1="12" X2="216" Y2="12" Stroke="{DynamicResource BorderMuted}" StrokeDashArray="3 3" StrokeThickness="1"/>
+                            <Polyline x:Name="SimpleFrametimeGraph" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.4" StrokeLineJoin="Round"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- ═══════════════════════════════════════════════════════════
+                     MODE 2: COMPLEX PRO HARDWARE MATRIX (Sample 2 Inspired)
+                     ═══════════════════════════════════════════════════════════ -->
+                <StackPanel x:Name="ComplexPanel" Visibility="Collapsed">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Row 0: GPU -->
+                        <TextBlock x:Name="CplxGpuLabel" Grid.Row="0" Grid.Column="0" Text="GPU" FontFamily="Consolas" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource AccentPrimary}" Margin="0,0,8,3"/>
+                        <StackPanel x:Name="CplxGpuTempCell" Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,0,12,3" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxGpuTempVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                            <TextBlock x:Name="CplxGpuTempUnit" Text="°C" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="CplxGpuUtilCell" Grid.Row="0" Grid.Column="2" Orientation="Horizontal" Margin="0,0,12,3" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxGpuUtilVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                            <TextBlock Text="%" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="CplxGpuClockCell" Grid.Row="0" Grid.Column="3" Orientation="Horizontal" Margin="0,0,12,3" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxGpuClockVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                            <TextBlock Text="MHz" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="CplxGpuPowerCell" Grid.Row="0" Grid.Column="4" Orientation="Horizontal" Margin="0,0,0,3" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxGpuPowerVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                            <TextBlock Text="W" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+
+                        <!-- Row 1: MEM (VRAM) -->
+                        <TextBlock x:Name="CplxMemLabel" Grid.Row="1" Grid.Column="0" Text="MEM" FontFamily="Consolas" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource AccentPrimary}" Margin="0,0,8,3"/>
+                        <StackPanel x:Name="CplxMemCell" Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,0,12,3" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxMemVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                            <TextBlock x:Name="CplxMemUnit" Text="MB" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+                        <TextBlock x:Name="CplxMemCapText" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Text="" FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+
+                        <!-- Row 2: CPU -->
+                        <TextBlock x:Name="CplxCpuLabel" Grid.Row="2" Grid.Column="0" Text="CPU" FontFamily="Consolas" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource StatusInfo}" Margin="0,0,8,3"/>
+                        <StackPanel x:Name="CplxCpuTempCell" Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,0,12,3" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxCpuTempVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                            <TextBlock x:Name="CplxCpuTempUnit" Text="°C" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="CplxCpuUtilCell" Grid.Row="2" Grid.Column="2" Orientation="Horizontal" Margin="0,0,12,3" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxCpuUtilVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                            <TextBlock Text="%" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="CplxCpuClockCell" Grid.Row="2" Grid.Column="3" Orientation="Horizontal" Margin="0,0,12,3" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxCpuClockVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                            <TextBlock Text="MHz" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="CplxCpuPowerCell" Grid.Row="2" Grid.Column="4" Orientation="Horizontal" Margin="0,0,0,3" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxCpuPowerVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                            <TextBlock Text="W" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+
+                        <!-- Row 3: RAM -->
+                        <TextBlock x:Name="CplxRamLabel" Grid.Row="3" Grid.Column="0" Text="RAM" FontFamily="Consolas" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource StatusInfo}" Margin="0,0,8,3"/>
+                        <StackPanel x:Name="CplxRamCell" Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,0,12,3" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxRamVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                            <TextBlock x:Name="CplxRamUnit" Text="GB" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="CplxRamUtilCell" Grid.Row="3" Grid.Column="2" Orientation="Horizontal" Margin="0,0,12,3" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxRamUtilVal" Text="--" Style="{StaticResource HudMonoVal}"/>
+                            <TextBlock Text="%" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+
+                        <!-- Row 4: API + FPS + 1% Low + FT -->
+                        <TextBlock x:Name="CplxApiLabel" Grid.Row="4" Grid.Column="0" Text="FPS" FontFamily="Consolas" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource OverlayFpsAccent}" Margin="0,0,8,2"/>
+                        <StackPanel x:Name="CplxFpsCell" Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="0,0,12,2" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxFpsVal" Text="IDLE" Style="{StaticResource HudMonoVal}" FontSize="16"/>
+                            <TextBlock Text="FPS" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="CplxLowCell" Grid.Row="4" Grid.Column="2" Orientation="Horizontal" Margin="0,0,12,2" HorizontalAlignment="Right">
+                            <TextBlock Text="1% " FontFamily="Consolas" FontSize="10" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Bottom" Margin="0,0,1,2"/>
+                            <TextBlock x:Name="CplxLowVal" Text="--" Style="{StaticResource HudMonoVal}" FontSize="13"/>
+                        </StackPanel>
+                        <StackPanel x:Name="CplxFtCell" Grid.Row="4" Grid.Column="3" Orientation="Horizontal" Margin="0,0,12,2" HorizontalAlignment="Right">
+                            <TextBlock x:Name="CplxFtVal" Text="--" Style="{StaticResource HudMonoVal}" FontSize="13"/>
+                            <TextBlock Text="ms" Style="{StaticResource HudUnitSuffix}"/>
+                        </StackPanel>
+
+                        <!-- Row 5: Optional Disk + Network -->
+                        <TextBlock x:Name="CplxIoLabel" Grid.Row="5" Grid.Column="0" Text="I/O" FontFamily="Consolas" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextSecondary}" Margin="0,2,8,0" Visibility="Collapsed"/>
+                        <TextBlock x:Name="CplxIoVal" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="4" Text="DISK -- · NET --" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,3,0,0" Visibility="Collapsed"/>
+                    </Grid>
+
+                    <!-- Optional Complex Frametime Sparkline -->
+                    <Border x:Name="ComplexFrametimeSection"
+                            Background="{DynamicResource BgPrimary}"
+                            BorderBrush="{DynamicResource BorderSubtle}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Height="28"
+                            Margin="0,6,0,0"
+                            ClipToBounds="True">
+                        <Grid>
+                            <Line X1="0" Y1="14" X2="280" Y2="14" Stroke="{DynamicResource BorderMuted}" StrokeDashArray="3 3" StrokeThickness="1"/>
+                            <Polyline x:Name="FrametimeGraph" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+                            <TextBlock Text="16.6ms" FontSize="8" FontFamily="Consolas" Foreground="{DynamicResource TextTertiary}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,2,4,0" IsHitTestVisible="False"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- ═══════════════════════════════════════════════════════════
+                     MODE 3: COMPACT STRIP (Horizontal Esports Bar)
+                     ═══════════════════════════════════════════════════════════ -->
+                <StackPanel x:Name="StripPanel" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                    <Ellipse x:Name="BarStateDot" Width="7" Height="7" Fill="{DynamicResource TextTertiary}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+
+                    <StackPanel x:Name="BarFpsItem" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock x:Name="BarApiText" Text="FPS " FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="BarFpsText" Text="IDLE" FontFamily="Consolas" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource AccentPrimary}" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel x:Name="BarLowItem" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="1% " FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="BarOnePctText" Text="--" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                        <TextBlock Text=" · " FontSize="10" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="BarFtText" Text="-- ms" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel x:Name="BarGpuItem" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock x:Name="BarGpuLabel" Text="GPU " FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentPrimary}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="BarGpuText" Text="--" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel x:Name="BarCpuItem" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock x:Name="BarCpuLabel" Text="CPU " FontSize="10" FontWeight="Bold" Foreground="{DynamicResource StatusInfo}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="BarCpuText" Text="--" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel x:Name="BarRamItem" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock x:Name="BarRamLabel" Text="RAM " FontSize="10" FontWeight="Bold" Foreground="{DynamicResource StatusInfo}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="BarRamText" Text="--" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="BarDiskNetText" Text="DISK --  ·  NET --" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,12,0" Visibility="Collapsed"/>
+
+                    <TextBlock x:Name="BarProcessText" Text="Idle" FontSize="10" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Center" MaxWidth="110" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+
+                    <Button x:Name="BarCloseBtn"
+                            Style="{StaticResource CloseButton}"
+                            Width="18" Height="18"
+                            Click="CloseBtn_Click"
+                            ToolTip="Hide In-Game HUD"
+                            AutomationProperties.Name="Close Compact HUD">
+                        <Path Data="M 0,0 L 7,7 M 0,7 L 7,0"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.2" Width="7" Height="7" Stretch="None"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
