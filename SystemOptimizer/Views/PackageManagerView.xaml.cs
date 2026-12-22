@@ -463,6 +463,7 @@ public partial class PackageManagerView : UserControl, IOperationGateAware
 
         _filteredApps = matches;
         AppList.ItemsSource = _filteredApps;
+        PackageScroll?.ScrollToTop();
 
         if (EmptyPackagesCard != null)
         {

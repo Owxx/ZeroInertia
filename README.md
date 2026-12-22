@@ -79,7 +79,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Build-Release.ps1
 - `dist/ZeroInertia-v1.0.0-win-x64.zip` and `dist/ZeroInertia-v1.0.0-win-x64.zip.sha256`
 - `dist/SHA256SUMS.txt`
 
-Both build and publish must succeed with **0 warnings and 0 errors** and 100% passing tests in `SystemOptimizer.Tests` (`314` tests). Always run the freshly published executable under `dist/ZeroInertia-v1.0.0-win-x64/` or `SystemOptimizer/bin/Release/net8.0-windows/win-x64/publish/`.
+Both build and publish must succeed with **0 warnings and 0 errors** and 100% passing tests in `SystemOptimizer.Tests` (`316` tests). Always run the freshly published executable under `dist/ZeroInertia-v1.0.0-win-x64/` or `SystemOptimizer/bin/Release/net8.0-windows/win-x64/publish/`.
 
 ---
 
@@ -150,7 +150,7 @@ Exported cmdlets (`8`): `Get-ZeroInertiaVersion`, `Get-ZeroInertiaTweaks`, `Get-
 | `SystemOptimizer/Theme/` | `Tokens.xaml`, `HighContrast.xaml`, `Typography.xaml`, `Icons.xaml` |
 | `SystemOptimizer/ZeroInertiaModule.psm1` | Companion PowerShell automation module aligned with recoverable CLI commands |
 | `scripts/Build-Release.ps1` | Windows PowerShell 5.1 release packager (clean build, tests, self-contained & framework-dependent publish, staging, zip, SHA-256 checksums) |
-| `SystemOptimizer.Tests/` | MSTest suite (314 tests: recovery, containment, WCAG contrast & token hygiene, safety core, service hardening, release readiness, WPF UI) |
+| `SystemOptimizer.Tests/` | MSTest suite (316 tests: recovery, containment, WCAG contrast & token hygiene, safety core, service hardening, release readiness, WPF UI) |
 | `LICENSE` & `SECURITY.md` | MIT License, WinUtil catalog attribution, and security/integrity disclosure |
 | `installer/` | Inno Setup script for the installer |
 | `.github/workflows/` | Automatic build and test, and the draft release for a version tag |
@@ -192,5 +192,5 @@ Zero Inertia sends **zero analytics, crash reports, or background telemetry**. O
 
 ## Evidence boundaries
 
-- **Automated verification (passing):** The MSTest suite (`314` tests in `SystemOptimizer.Tests`) validates durable multi-registry apply/rollback/conflict recovery (including `core.audio-latency` and `core.auto-game-mode`), `ScheduledMaintenance` temp cleanup, audit retention/corruption handling, `SafetyCore` failure propagation and single confirmation, WCAG 2.1 contrast and zero hardcoded `#hex` colors, v1.0.0 metadata and zero pre-release UI strings, bounded log rotation, service input/pipe/magic-byte/FPS hardening, CLI exit codes, and headless WPF rendering/theme switching using injected or isolated temporary fixtures.
+- **Automated verification (passing):** The MSTest suite (`316` tests in `SystemOptimizer.Tests`) validates durable multi-registry apply/rollback/conflict recovery (including `core.audio-latency` and `core.auto-game-mode`), `ScheduledMaintenance` temp cleanup, audit retention/corruption handling, `SafetyCore` failure propagation and single confirmation, WCAG 2.1 contrast and zero hardcoded `#hex` colors, v1.0.0 metadata and zero pre-release UI strings, bounded log rotation, service input/pipe/magic-byte/FPS hardening, CLI exit codes, and headless WPF rendering/theme switching using injected or isolated temporary fixtures.
 - **Open live-host validation:** Automated unit tests do not modify live Windows system keys, services, or QoS policies. Interactive live-host validation across online Windows 10/11 machines — including WinGet/Chocolatey installs, live DNS benchmarking, real NVIDIA/AMD/Intel GPU sensors, real DirectX/Vulkan games, multi-monitor DPI scaling, and full screen-reader accessibility testing — remains outside automated CI coverage.

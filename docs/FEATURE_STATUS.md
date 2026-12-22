@@ -101,7 +101,7 @@ These non-manifest actions handle Windows services, power schemes, runtime proce
 
 ## 4. Evidence Boundaries & Open Validation
 
-- **Verified by automated tests (`314` tests in `SystemOptimizer.Tests`):**
+- **Verified by automated tests (`316` tests in `SystemOptimizer.Tests`):**
   - Multi-registry capture, apply, verify, rollback, sibling preservation, external-change conflict blocking, and durable manifest persistence across restarts (including `core.audio-latency` and `core.auto-game-mode`).
   - `SafetyCore` exception propagation, single confirmation / `skipConfirmation`, nested re-entrant safety-scope deduplication, empty `dryRunInfo` fallback to restore points, and real `StateSnapshotService.BackupDirectory` snapshot creation.
   - WCAG 2.1 contrast ratios for both `Tokens.xaml` and `HighContrast.xaml`, zero hardcoded `#hex` colors across `MainWindow.xaml`, `Views/*.xaml`, and `Components/*.xaml`, reduced-motion and OS High Contrast helpers.

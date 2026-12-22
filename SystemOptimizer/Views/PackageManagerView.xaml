@@ -14,7 +14,6 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
@@ -137,20 +136,6 @@
                             Click="ClearSelectionBtn_Click"
                             AutomationProperties.Name="Clear Selected Applications"/>
                 </Border>
-                <Border Margin="0,0,8,8">
-                    <Button x:Name="RefreshIconsBtn"
-                            Style="{StaticResource GhostButton}"
-                            MinWidth="132"
-                            Margin="0"
-                            Click="RefreshIconsBtn_Click"
-                            ToolTip="Download or refresh live application icons from the web"
-                            AutomationProperties.Name="Refresh Application Icons">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Path Data="{StaticResource Icon.Download}" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" Fill="Transparent" Width="13" Height="13" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="REFRESH ICONS" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
-                </Border>
                 <Border Margin="0,0,0,8">
                     <Button x:Name="CancelBatchBtn"
                             Content="CANCEL"
@@ -165,31 +150,46 @@
                 </Border>
             </WrapPanel>
 
-            <!-- CATEGORY CHIPS (Populated for all 10 WinUtil categories + All) + QUICK FILTERS -->
-            <StackPanel Grid.Row="3" Margin="0,0,0,14">
-                <WrapPanel x:Name="CategoryChipsPanel"/>
-                <WrapPanel Margin="0,2,0,0">
-                    <components:ActionToggleButton x:Name="FilterFossToggle"
-                                  Content="FOSS Only"
-                                  Style="{StaticResource ToggleCard}"
-                                  Padding="12,6"
-                                  Margin="0,0,6,0"
-                                  Click="QuickFilter_Click"
-                                  ToolTip="Show only Free &amp; Open-Source Software packages"
-                                  AutomationProperties.Name="Filter FOSS Only"/>
-                    <components:ActionToggleButton x:Name="FilterSelectedToggle"
-                                  Content="Selected Only"
-                                  Style="{StaticResource ToggleCard}"
-                                  Padding="12,6"
-                                  Margin="0"
-                                  Click="QuickFilter_Click"
-                                  ToolTip="Show only currently checked applications"
-                                  AutomationProperties.Name="Filter Selected Only"/>
-                </WrapPanel>
-            </StackPanel>
+            <!-- FILTERS + APP CARDS: the filters scroll away with the list so the apps get the height -->
+            <ScrollViewer x:Name="PackageScroll" Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <!-- CATEGORY CHIPS (Populated for all 10 WinUtil categories + All) + QUICK FILTERS -->
+                    <StackPanel Margin="0,0,0,14">
+                        <WrapPanel x:Name="CategoryChipsPanel"/>
+                        <WrapPanel Margin="0,2,0,0">
+                            <components:ActionToggleButton x:Name="FilterFossToggle"
+                                          Content="FOSS Only"
+                                          Style="{StaticResource ToggleCard}"
+                                          Padding="12,6"
+                                          Margin="0,0,6,0"
+                                          Click="QuickFilter_Click"
+                                          ToolTip="Show only Free &amp; Open-Source Software packages"
+                                          AutomationProperties.Name="Filter FOSS Only"/>
+                            <components:ActionToggleButton x:Name="FilterSelectedToggle"
+                                          Content="Selected Only"
+                                          Style="{StaticResource ToggleCard}"
+                                          Padding="12,6"
+                                          Margin="0,0,6,0"
+                                          Click="QuickFilter_Click"
+                                          ToolTip="Show only currently checked applications"
+                                          AutomationProperties.Name="Filter Selected Only"/>
+                            <Border Margin="0">
+                                <Button x:Name="RefreshIconsBtn"
+                                        Style="{StaticResource GhostButton}"
+                                        MinWidth="132"
+                                        Margin="0"
+                                        Click="RefreshIconsBtn_Click"
+                                        ToolTip="Download or refresh live application icons from the web"
+                                        AutomationProperties.Name="Refresh Application Icons">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="{StaticResource Icon.Download}" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" Fill="Transparent" Width="13" Height="13" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="REFRESH ICONS" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
 
-            <!-- APP CARDS -->
-            <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <Grid>
                     <ItemsControl x:Name="AppList">
                         <ItemsControl.ItemsPanel>
@@ -292,6 +292,7 @@
                         </StackPanel>
                     </Border>
                 </Grid>
+                </StackPanel>
             </ScrollViewer>
         </Grid>
 

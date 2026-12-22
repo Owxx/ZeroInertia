@@ -395,6 +395,38 @@ public class AuditRegressionTests
     }
 
     [TestMethod]
+    [DataRow(892, 656, 350, DisplayName = "Package list keeps its height in the default window")]
+    [DataRow(692, 496, 170, DisplayName = "Package list keeps its height in the smallest window")]
+    public void PackageManagerView_ListKeepsRoom_AndFilteringReturnsToTop(double width, double height, double minimumList)
+    {
+        WpfTestRunner.Run(() =>
+        {
+            var packages = new PackageManagerView();
+            void Layout()
+            {
+                packages.Measure(new System.Windows.Size(width, height));
+                packages.Arrange(new System.Windows.Rect(0, 0, width, height));
+                packages.UpdateLayout();
+            }
+            Layout();
+
+            var scroll = (System.Windows.Controls.ScrollViewer)packages.FindName("PackageScroll");
+            var install = (System.Windows.Controls.Button)packages.FindName("InstallBtn");
+            Assert.IsTrue(scroll.ActualHeight >= minimumList, $"The app list only has {scroll.ActualHeight:0} px.");
+            Assert.IsFalse(scroll.IsAncestorOf(install), "Install must stay visible while the list scrolls.");
+
+            scroll.ScrollToVerticalOffset(500);
+            Layout();
+            Assert.AreEqual(500, scroll.VerticalOffset);
+            var foss = (System.Windows.Controls.Primitives.ToggleButton)packages.FindName("FilterFossToggle");
+            foss.IsChecked = true;
+            foss.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            Layout();
+            Assert.AreEqual(0, scroll.VerticalOffset);
+        });
+    }
+
+    [TestMethod]
     public void DeepPurgeView_SortApps_OrdersByNamePublisherAndVersion()
     {
         var apps = new[]
