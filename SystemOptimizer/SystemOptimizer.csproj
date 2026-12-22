@@ -19,7 +19,7 @@
     <InformationalVersion>1.0.0</InformationalVersion>
     <Company>Zero Inertia</Company>
     <Description>Native Windows maintenance, durable registry recovery, and live telemetry suite</Description>
-    <Copyright>Copyright (c) 2026 Zero Inertia</Copyright>
+    <Copyright>Copyright (c) 2026 Owxx (Zero Inertia). GPL-3.0</Copyright>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>

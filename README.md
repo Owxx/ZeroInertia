@@ -151,7 +151,7 @@ Exported cmdlets (`8`): `Get-ZeroInertiaVersion`, `Get-ZeroInertiaTweaks`, `Get-
 | `SystemOptimizer/ZeroInertiaModule.psm1` | Companion PowerShell automation module aligned with recoverable CLI commands |
 | `scripts/Build-Release.ps1` | Windows PowerShell 5.1 release packager (clean build, tests, self-contained & framework-dependent publish, staging, zip, SHA-256 checksums) |
 | `SystemOptimizer.Tests/` | MSTest suite (316 tests: recovery, containment, WCAG contrast & token hygiene, safety core, service hardening, release readiness, WPF UI) |
-| `LICENSE` & `SECURITY.md` | MIT License, WinUtil catalog attribution, and security/integrity disclosure |
+| `LICENSE`, `NOTICES.md` & `SECURITY.md` | GPL-3.0 license, name and third-party notices, and security/integrity disclosure |
 | `installer/` | Inno Setup script for the installer |
 | `.github/workflows/` | Automatic build and test, and the draft release for a version tag |
 | `docs/` | Feature status inventory |
@@ -167,6 +167,18 @@ Zero Inertia sends **zero analytics, crash reports, or background telemetry**. O
 | **Package Manager Icons** | Off by default (`Auto-Fetch Online Package Icons` in Settings, or manual **REFRESH ICONS** button) | `github.com`, `t2.gstatic.com`, `www.google.com/s2/favicons`, `icons.duckduckgo.com` (magic-byte validated, 512 KiB cap) |
 | **Package Install / Upgrade** | Explicit user click in Package Manager | Local `winget.exe` / `choco.exe` CLI |
 | **DNS Latency Benchmark** | Explicit user click in Network Guard | ICMP ping to the 8 selected public DNS IPv4 servers (Cloudflare, Google, Quad9, OpenDNS, AdGuard) |
+
+---
+
+## Support the project
+
+Zero Inertia is free. If it helps you, you can support it with a one-time or monthly donation through [GitHub Sponsors](https://github.com/sponsors/Owxx). Donations are voluntary and unlock nothing extra. Reporting a problem or sharing the app helps too.
+
+---
+
+## License
+
+Zero Inertia is open source under the [GNU GPL v3.0](LICENSE). You may use, change and share it, but if you share a changed version, you must share its source code under the same license. The name "Zero Inertia" and the logo are not included; see [NOTICES.md](NOTICES.md).
 
 ---
 

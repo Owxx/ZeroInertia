@@ -29,7 +29,7 @@
 - **Production CLI, On-Demand UAC, PowerShell Module & Runtime Hardening**
   - `ZeroInertia.exe` ships with `<requestedExecutionLevel level="asInvoker" />`: read-only CLI flags (`--version`, `--help` / `-h`, `--list-tweaks`, `--preview-tweak <id>`) work without UAC; the app window asks for Administrator rights at start and opens in standard mode when the prompt is declined; clicking the `STANDARD · ELEVATE` title-bar badge or invoking an admin-only tweak offers one-click elevation (`Restart as Administrator`).
   - Companion PowerShell module (`ZeroInertiaModule.psm1`) exporting **8** cmdlets (`Get-ZeroInertiaVersion`, `Get-ZeroInertiaTweaks`, `Get-ZeroInertiaTweakPreview`, `Invoke-ZeroInertiaTweak`, `Undo-ZeroInertiaTweak`, `Start-ZeroInertiaOptimization`, `Enable-ZeroInertiaGamingMode`, `Import-ZeroInertiaProfile`).
-  - Single-instance GUI guard (`Local\ZeroInertia_SingleInstance_v1`), bounded 512 KiB log rotation (`startup.log` / `error.log` -> `.previous`), Settings About card with **OPEN LOGS FOLDER** and **COPY SYSTEM INFO**, `LICENSE` (MIT) + `SECURITY.md`, and WCAG 2.1 AA/AAA dark emerald & high-contrast themes with zero hardcoded `#hex` colors outside `Theme/`.
+  - Single-instance GUI guard (`Local\ZeroInertia_SingleInstance_v1`), bounded 512 KiB log rotation (`startup.log` / `error.log` -> `.previous`), Settings About card with **OPEN LOGS FOLDER** and **COPY SYSTEM INFO**, `LICENSE` (GPL-3.0), `NOTICES.md` + `SECURITY.md`, and WCAG 2.1 AA/AAA dark emerald & high-contrast themes with zero hardcoded `#hex` colors outside `Theme/`.
 
 ---
 
@@ -68,7 +68,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Build-Release.ps1
 ```
 
 Outputs are generated under `dist/`:
-- `dist/ZeroInertia-v1.0.0-win-x64/` — staged self-contained folder (`ZeroInertia.exe`, `ZeroInertiaModule.psm1`, `README.md`, `RELEASE_NOTES.md`, `LICENSE`, `SECURITY.md`, `SHA256SUMS.txt`)
+- `dist/ZeroInertia-v1.0.0-win-x64/` — staged self-contained folder (`ZeroInertia.exe`, `ZeroInertiaModule.psm1`, `README.md`, `RELEASE_NOTES.md`, `LICENSE`, `NOTICES.md`, `SECURITY.md`, `SHA256SUMS.txt`)
 - `dist/ZeroInertia-v1.0.0-win-x64.zip` & `.sha256` — self-contained portable release archive
 - `dist/ZeroInertia-v1.0.0-win-x64-framework-dependent.zip` & `.sha256` — lightweight framework-dependent release archive (requires .NET 8 Desktop Runtime)
 - `dist/SHA256SUMS.txt` — per-file SHA-256 checksums

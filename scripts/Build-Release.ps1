@@ -146,6 +146,7 @@ $readmePath = Join-Path $repoRoot "README.md"
 $releaseNotesPath = Join-Path $repoRoot "RELEASE_NOTES.md"
 $licensePath = Join-Path $repoRoot "LICENSE"
 $securityPath = Join-Path $repoRoot "SECURITY.md"
+$noticesPath = Join-Path $repoRoot "NOTICES.md"
 
 if (-not (Test-Path -LiteralPath $publishedExe)) {
     throw "Published executable not found at '$publishedExe'."
@@ -195,6 +196,9 @@ if (Test-Path -LiteralPath $licensePath) {
 if (Test-Path -LiteralPath $securityPath) {
     Copy-Item -LiteralPath $securityPath -Destination (Join-Path $stageDir "SECURITY.md") -Force
 }
+
+# The license notices must travel with every package.
+Copy-Item -LiteralPath $noticesPath -Destination (Join-Path $stageDir "NOTICES.md") -Force
 
 # 6. Generate SHA256SUMS.txt covering every shipped file, and copy beside the zip
 $shippedFiles = Get-ChildItem -LiteralPath $stageDir -File | Sort-Object -Property Name
@@ -261,6 +265,8 @@ Copy-Item -LiteralPath $readmePath -Destination (Join-Path $fdStageDir "README.m
 if (Test-Path -LiteralPath $releaseNotesPath) { Copy-Item -LiteralPath $releaseNotesPath -Destination (Join-Path $fdStageDir "RELEASE_NOTES.md") -Force }
 if (Test-Path -LiteralPath $licensePath) { Copy-Item -LiteralPath $licensePath -Destination (Join-Path $fdStageDir "LICENSE") -Force }
 if (Test-Path -LiteralPath $securityPath) { Copy-Item -LiteralPath $securityPath -Destination (Join-Path $fdStageDir "SECURITY.md") -Force }
+
+Copy-Item -LiteralPath $noticesPath -Destination (Join-Path $fdStageDir "NOTICES.md") -Force
 
 $fdFiles = Get-ChildItem -LiteralPath $fdStageDir -File | Sort-Object -Property Name
 $fdChecksumLines = New-Object System.Collections.Generic.List[string]

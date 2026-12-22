@@ -53,6 +53,7 @@ Source: "{#StageDir}\ZeroInertiaModule.psm1"; DestDir: "{app}"; Flags: ignorever
 Source: "{#StageDir}\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#StageDir}\RELEASE_NOTES.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#StageDir}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#StageDir}\NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#StageDir}\SECURITY.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
