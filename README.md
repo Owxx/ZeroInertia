@@ -52,9 +52,10 @@ Zero Inertia changes Windows settings. Create a restore point first and try one 
 
 ## Network & online policy
 
-Online features are explicitly enabled by product decision. Zero Inertia performs user-triggered, bounded, timeout-protected online operations for:
+Online features are explicitly enabled by product decision. Zero Inertia performs bounded, timeout-protected online operations that you start or allow:
 - WinGet / Chocolatey package management (`239`-app catalog) and app icon downloads (`PackageIconService`).
 - Live ICMP DNS latency benchmarking (`8` public resolvers).
+- Update check (`AppUpdateService`): reads the newest version number from GitHub and shows a notice. It never downloads or installs anything.
 
 Core registry tweaks (`53` recoverable actions), legacy panel launchers, environment report exports, local hardware/ETW monitoring, and recovery manifests operate offline.
 
@@ -79,7 +80,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Build-Release.ps1
 - `dist/ZeroInertia-v1.0.0-win-x64.zip` and `dist/ZeroInertia-v1.0.0-win-x64.zip.sha256`
 - `dist/SHA256SUMS.txt`
 
-Both build and publish must succeed with **0 warnings and 0 errors** and 100% passing tests in `SystemOptimizer.Tests` (`316` tests). Always run the freshly published executable under `dist/ZeroInertia-v1.0.0-win-x64/` or `SystemOptimizer/bin/Release/net8.0-windows/win-x64/publish/`.
+Both build and publish must succeed with **0 warnings and 0 errors** and 100% passing tests in `SystemOptimizer.Tests` (`329` tests). Always run the freshly published executable under `dist/ZeroInertia-v1.0.0-win-x64/` or `SystemOptimizer/bin/Release/net8.0-windows/win-x64/publish/`.
 
 ---
 
@@ -150,7 +151,7 @@ Exported cmdlets (`8`): `Get-ZeroInertiaVersion`, `Get-ZeroInertiaTweaks`, `Get-
 | `SystemOptimizer/Theme/` | `Tokens.xaml`, `HighContrast.xaml`, `Typography.xaml`, `Icons.xaml` |
 | `SystemOptimizer/ZeroInertiaModule.psm1` | Companion PowerShell automation module aligned with recoverable CLI commands |
 | `scripts/Build-Release.ps1` | Windows PowerShell 5.1 release packager (clean build, tests, self-contained & framework-dependent publish, staging, zip, SHA-256 checksums) |
-| `SystemOptimizer.Tests/` | MSTest suite (316 tests: recovery, containment, WCAG contrast & token hygiene, safety core, service hardening, release readiness, WPF UI) |
+| `SystemOptimizer.Tests/` | MSTest suite (329 tests: recovery, containment, WCAG contrast & token hygiene, safety core, service hardening, release readiness, WPF UI) |
 | `LICENSE`, `NOTICES.md` & `SECURITY.md` | GPL-3.0 license, name and third-party notices, and security/integrity disclosure |
 | `installer/` | Inno Setup script for the installer |
 | `.github/workflows/` | Automatic build and test, and the draft release for a version tag |
@@ -160,12 +161,13 @@ Exported cmdlets (`8`): `Get-ZeroInertiaVersion`, `Get-ZeroInertiaTweaks`, `Get-
 
 ## Network & Privacy Disclosure
 
-Zero Inertia sends **zero analytics, crash reports, or background telemetry**. Outbound network activity is strictly user-triggered:
+Zero Inertia sends **zero analytics, crash reports, or background telemetry**. It goes online only for things you start yourself or have allowed:
 
 | Feature | Trigger | Endpoints / Tools |
 | --- | --- | --- |
 | **Package Manager Icons** | Off by default (`Auto-Fetch Online Package Icons` in Settings, or manual **REFRESH ICONS** button) | `github.com`, `t2.gstatic.com`, `www.google.com/s2/favicons`, `icons.duckduckgo.com` (magic-byte validated, 512 KiB cap) |
 | **Package Install / Upgrade** | Explicit user click in Package Manager | Local `winget.exe` / `choco.exe` CLI |
+| **Update Check** | Once a day when the app opens, only after you answer **YES** to the question on first start (can be changed in Settings), or the **CHECK FOR UPDATES** button | `api.github.com` (sees your IP address and the app version). **DOWNLOAD** opens the release page in your browser |
 | **DNS Latency Benchmark** | Explicit user click in Network Guard | ICMP ping to the 8 selected public DNS IPv4 servers (Cloudflare, Google, Quad9, OpenDNS, AdGuard) |
 
 ---
@@ -204,5 +206,5 @@ Zero Inertia is open source under the [GNU GPL v3.0](LICENSE). You may use, chan
 
 ## Evidence boundaries
 
-- **Automated verification (passing):** The MSTest suite (`316` tests in `SystemOptimizer.Tests`) validates durable multi-registry apply/rollback/conflict recovery (including `core.audio-latency` and `core.auto-game-mode`), `ScheduledMaintenance` temp cleanup, audit retention/corruption handling, `SafetyCore` failure propagation and single confirmation, WCAG 2.1 contrast and zero hardcoded `#hex` colors, v1.0.0 metadata and zero pre-release UI strings, bounded log rotation, service input/pipe/magic-byte/FPS hardening, CLI exit codes, and headless WPF rendering/theme switching using injected or isolated temporary fixtures.
+- **Automated verification (passing):** The MSTest suite (`329` tests in `SystemOptimizer.Tests`) validates durable multi-registry apply/rollback/conflict recovery (including `core.audio-latency` and `core.auto-game-mode`), `ScheduledMaintenance` temp cleanup, audit retention/corruption handling, `SafetyCore` failure propagation and single confirmation, WCAG 2.1 contrast and zero hardcoded `#hex` colors, v1.0.0 metadata and zero pre-release UI strings, bounded log rotation, service input/pipe/magic-byte/FPS hardening, CLI exit codes, and headless WPF rendering/theme switching using injected or isolated temporary fixtures.
 - **Open live-host validation:** Automated unit tests do not modify live Windows system keys, services, or QoS policies. Interactive live-host validation across online Windows 10/11 machines — including WinGet/Chocolatey installs, live DNS benchmarking, real NVIDIA/AMD/Intel GPU sensors, real DirectX/Vulkan games, multi-monitor DPI scaling, and full screen-reader accessibility testing — remains outside automated CI coverage.

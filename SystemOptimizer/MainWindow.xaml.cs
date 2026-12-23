@@ -226,6 +226,7 @@ namespace SystemOptimizer
                 IsFullscreenAgentRunning = false;
                 AppendAgentLog("Zero Inertia engine ready: all optimization, WinUtil, and agent features are active.");
                 var loadingTweaks = TweakLoader.LoadAsync();
+                _ = StartUpdateChecksAsync();
                 if (ViewHost.Content == null) NavigateTo("Dashboard");
                 if (await Task.Run(FullscreenPriorityAgent.RestoreInterruptedBoost))
                     AppendAgentLog("Restored the power plan after a game boost that was interrupted.");
@@ -639,6 +640,105 @@ namespace SystemOptimizer
             {
                 Debug.WriteLine($"ShowToast warning: {ex.Message}");
             }
+        }
+
+        // ── UPDATE NOTICE ────────────────────────────────────────────
+
+        private Uri? _updatePage;
+
+        /// <summary>Asks once whether to look for updates; after a yes, looks at most once a day.</summary>
+        internal async Task StartUpdateChecksAsync()
+        {
+            try
+            {
+                if (UserSettings.Current.CheckForUpdates is not { } allowed)
+                {
+                    ShowUpdateNotice(
+                        "Look for a new version once a day? Zero Inertia asks GitHub when it opens. GitHub sees your IP address and app version, as with any website visit.",
+                        "YES", "NO THANKS", page: null);
+                    return;
+                }
+
+                // The answer may also come from Settings while the question is still shown.
+                if (_updatePage == null) UpdateNotice.Visibility = Visibility.Collapsed;
+                if (allowed && AppUpdateService.IsCheckDue(UserSettings.Current.LastUpdateCheckUtc, DateTime.UtcNow))
+                    await CheckForUpdatesAsync();
+            }
+            catch (Exception ex)
+            {
+                ErrorRouter.Report("MainWindow", "UpdateCheck", ex);
+            }
+        }
+
+        internal async Task<UpdateCheckResult> CheckForUpdatesAsync()
+        {
+            var result = await AppUpdateService.CheckAsync();
+            // A failed check is tried again the next time the app opens.
+            if (result.Status != UpdateCheckStatus.Failed)
+            {
+                UserSettings.Current.LastUpdateCheckUtc = DateTime.UtcNow;
+                UserSettings.Save();
+            }
+            AppendAgentLog($"Update check: {result.Message}");
+            ShowUpdateResult(result);
+            return result;
+        }
+
+        internal void ShowUpdateResult(UpdateCheckResult result)
+        {
+            if (result.Page != null) ShowUpdateNotice(result.Message, "DOWNLOAD", "LATER", result.Page);
+        }
+
+        private void ShowUpdateNotice(string text, string yes, string no, Uri? page)
+        {
+            _updatePage = page;
+            UpdateNoticeText.Text = text;
+            UpdateNoticeYesBtn.Content = yes;
+            UpdateNoticeNoBtn.Content = no;
+            System.Windows.Automation.AutomationProperties.SetName(UpdateNoticeYesBtn, page == null ? "Look for updates once a day" : "Open the download page");
+            System.Windows.Automation.AutomationProperties.SetName(UpdateNoticeNoBtn, page == null ? "Do not look for updates" : "Hide the update notice for now");
+            UpdateNotice.Visibility = Visibility.Visible;
+        }
+
+        private void UpdateNoticeYes_Click(object sender, RoutedEventArgs e)
+        {
+            if (_updatePage is not { } page)
+            {
+                AnswerUpdateQuestion(true);
+                return;
+            }
+
+            try
+            {
+                LinkOpener.Open(page);
+                HideUpdateNotice();
+            }
+            catch (Exception ex)
+            {
+                ErrorRouter.Report("MainWindow", "OpenDownloadPage", ex);
+                ReportDialog.ShowDialog("Download Page", $"The page could not be opened. Open this address in your browser:\n{page}");
+            }
+        }
+
+        private void UpdateNoticeNo_Click(object sender, RoutedEventArgs e)
+        {
+            if (_updatePage == null) AnswerUpdateQuestion(false);
+            else HideUpdateNotice();
+        }
+
+        private void HideUpdateNotice()
+        {
+            _updatePage = null;
+            UpdateNotice.Visibility = Visibility.Collapsed;
+        }
+
+        private void AnswerUpdateQuestion(bool allowed)
+        {
+            UserSettings.Current.CheckForUpdates = allowed;
+            UserSettings.Save();
+            if (_viewCache.TryGetValue("Settings", out var view) && view is SettingsView settings) settings.SyncSettingsState();
+            ShowToast(UserSettings.PersistenceWarning ?? (allowed ? "Daily update check is on" : "Daily update check is off. You can change this in Settings."));
+            _ = StartUpdateChecksAsync();
         }
 
         private void UpdateDashboardStatus(string status)

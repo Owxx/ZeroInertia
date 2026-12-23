@@ -23,6 +23,8 @@
 - **Anti-Cheat-Safe ETW FPS HUD & Overlay Studio**
   - Zero-injection ETW DXGI/D3D9 `Present` monitor (`GameFpsMonitorService` + `FrameRateTracker`) computing sliding-window FPS, 1% low (99th-percentile frametime over the last 30 seconds), and frametime history without stealing focus (`ShowActivated="False"`).
   - Native hardware sampler (`OverlayHardwareSensorService`: direct native `nvml.dll` P/Invoke for NVIDIA GPUs with bounded `nvidia-smi` fallback, CPU clock from Windows performance counters, and WDDM GPU Engine & Adapter Memory counters) feeding `Simple`, `Complex`, and `Strip` overlay layouts in `OverlayView` and `MiniHudWindow`.
+- **Update Notice**
+  - Shows "Update available" with a link to the download page. Checks GitHub at most once a day and only after you say yes; Settings has a switch and a **CHECK FOR UPDATES** button. Nothing is downloaded or installed by itself.
 - **Deep Purge Uninstaller, Legacy Panels & Offline Environment Report**
   - Installed-app discovery, safe command parsing with bounded 10-minute uninstaller execution, and leftover file/registry scanning with generic-vendor blacklist protection (`DeepPurgeService`).
   - **14** allowlisted Legacy Windows Panels (`LegacyPanelService`) and offline JSON environment report export (`EnvironmentReportService`).
@@ -90,6 +92,6 @@ Get-ChildItem dist\ZeroInertia-v1.0.0-win-x64 -File | Where-Object Name -ne 'SHA
 
 ## Known Boundaries & Honest Verification Scope
 
-- **Automated verification**: The `SystemOptimizer.Tests` MSTest suite (`316` tests) passes with `0` warnings and `0` errors on clean Release build and `win-x64` publish, validating durable registry recovery/conflict protection, `SafetyCore` failure propagation & single confirmation, WCAG 2.1 contrast & zero hardcoded `#hex` token discipline, CLI/PowerShell/log-rotation hardening, service validation, and headless WPF rendering.
+- **Automated verification**: The `SystemOptimizer.Tests` MSTest suite (`329` tests) passes with `0` warnings and `0` errors on clean Release build and `win-x64` publish, validating durable registry recovery/conflict protection, `SafetyCore` failure propagation & single confirmation, WCAG 2.1 contrast & zero hardcoded `#hex` token discipline, CLI/PowerShell/log-rotation hardening, service validation, and headless WPF rendering.
 - **Open live-host validation**: Automated tests run against injected/isolated temporary fixtures and do not mutate live Windows hives or services. Live-host validation across online Windows 10/11 SKUs — including WinGet/Chocolatey installs, live DNS benchmarking, real NVIDIA/AMD/Intel GPU sensors, real DirectX/Vulkan games under anti-cheat titles, multi-monitor DPI scaling, and interactive screen-reader (Narrator/NVDA) testing — remains outside automated CI coverage.
 - **Not signed**: The installer and the app are not signed, so Windows SmartScreen may warn. Check the SHA-256 value before running them.

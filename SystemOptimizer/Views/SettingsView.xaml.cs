@@ -176,6 +176,7 @@ public partial class SettingsView : UserControl, IOperationGateAware
             HighContrastToggle.IsChecked = UserSettings.Current.HighContrastEnabled;
             if (OnlineIconsToggle != null)
                 OnlineIconsToggle.IsChecked = UserSettings.Current.AllowOnlinePackageIcons;
+            UpdateCheckToggle.IsChecked = UserSettings.Current.CheckForUpdates == true;
             ShowPersistenceWarning();
             SyncUpdatePolicyButtons();
             SyncCopilotButton();
@@ -243,11 +244,44 @@ public partial class SettingsView : UserControl, IOperationGateAware
         ShowPersistenceWarning();
     }
 
+    private void UpdateCheckToggle_Toggled(object sender, bool isChecked)
+    {
+        if (_isInitializing) return;
+        UserSettings.Current.CheckForUpdates = isChecked;
+        UserSettings.Save();
+        ShowPersistenceWarning();
+        if (Window.GetWindow(this) is MainWindow main) _ = main.StartUpdateChecksAsync();
+    }
+
+    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+    {
+        CheckUpdatesBtn.IsEnabled = false;
+        CheckUpdatesBtn.Content = "CHECKING...";
+        try
+        {
+            var result = Window.GetWindow(this) is MainWindow main
+                ? await main.CheckForUpdatesAsync()
+                : await AppUpdateService.CheckAsync();
+            UpdateStatusText.Text = result.Message;
+        }
+        catch (Exception ex)
+        {
+            ErrorRouter.Report("SettingsView", "CheckUpdates", ex);
+            UpdateStatusText.Text = $"Could not check for updates: {ex.Message}";
+        }
+        finally
+        {
+            UpdateStatusText.Visibility = Visibility.Visible;
+            CheckUpdatesBtn.Content = "CHECK FOR UPDATES";
+            CheckUpdatesBtn.IsEnabled = true;
+        }
+    }
+
     private void ResetAppSettings_Click(object sender, RoutedEventArgs e)
     {
         if (!ConfirmationDialog.Show(
                 "Reset App Preferences",
-                "Reset all Zero Inertia preferences (theme, tray behavior, online icon opt-in, and Overlay Studio layout) back to factory defaults?"))
+                "Reset all Zero Inertia preferences (theme, tray behavior, online icon opt-in, update checks, and Overlay Studio layout) back to factory defaults?"))
             return;
 
         UserSettings.ResetAllToDefaults();

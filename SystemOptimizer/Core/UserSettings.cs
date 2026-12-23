@@ -13,6 +13,10 @@ public class AppSettings
     public bool MinimizeToTray { get; set; }
     public bool AllowOnlinePackageIcons { get; set; }
 
+    /// <summary>Null until the user has answered the question about daily update checks.</summary>
+    public bool? CheckForUpdates { get; set; }
+    public DateTime? LastUpdateCheckUtc { get; set; }
+
     // Overlay Studio & In-Game Telemetry HUD preferences
     public string OverlayLayoutMode { get; set; } = "Simple"; // Simple | Complex | Strip
     public string OverlayPositionPreset { get; set; } = "TopRight"; // TopLeft | TopRight | BottomLeft | BottomRight
@@ -180,6 +184,8 @@ public static class UserSettings
         Current.MiniHudEnabled = false;
         Current.MinimizeToTray = false;
         Current.AllowOnlinePackageIcons = false;
+        Current.CheckForUpdates = null;
+        Current.LastUpdateCheckUtc = null;
         AppSettings.ResetOverlayDefaults(Current);
         Save(replaceUnreadable: true);
     }

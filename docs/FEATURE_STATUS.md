@@ -86,6 +86,7 @@ These non-manifest actions handle Windows services, power schemes, runtime proce
 | Feature / Subsystem | State in `v1.0.0` | Implementation Highlights |
 | --- | --- | --- |
 | **WinUtil Package Manager** | Enabled (Online, Opt-In Icons) | `239`-app catalog across `10` categories (`WinUtilAppCatalog`); WinGet & Chocolatey install/uninstall/upgrade-all with strict package-ID validation, bounded async `ArgumentList` execution (`InstallerService`), FOSS/Selected filters, and privacy-first opt-in magic-byte-validated disk-cached icons (`PackageIconService`, local category vector icons by default until enabled or **REFRESH ICONS** is clicked). |
+| **Update Notice** | Enabled (Online, Opt-In) | `AppUpdateService` compares the newest published GitHub release with this version at most once a day after consent; `LinkOpener` opens the release page through the Windows desktop so the browser does not inherit Administrator rights. Finds nothing while the repository has no public release. |
 | **Network & DNS Tools** | Enabled (Online + Local) | `8`-provider WinUtil DNS catalog (`NetworkService.WinUtilDnsProfiles`), concurrent ICMP latency benchmarking, IPv4/IPv6/DHCP adapter DNS switching with strict adapter/IP/family validation, and Flush DNS / Clear ARP / Reset Winsock maintenance. |
 | **ETW FPS HUD & Overlay Studio** | Enabled (Local) | Real-time ETW DXGI/D3D9 `Present` monitor (`GameFpsMonitorService` + `FrameRateTracker`) computing sliding-window FPS, 1% low (99th-percentile frametime over 30 s), and frametime graph without stealing focus (`ShowActivated="False"`); `OverlayHardwareSensorService` (native `nvml.dll` P/Invoke, bounded `nvidia-smi` fallback, CPU clock from performance counters, WDDM counters); `Simple` / `Complex` / `Strip` layouts in `OverlayView` and `MiniHudWindow`. |
 | **Deep Purge** | Enabled (Local) | HKLM/HKCU Uninstall discovery, bounded uninstaller execution (10-minute timeout + safe `TryParseUninstallCommand`), and heuristic leftover file/registry scanner with generic-name blacklist (`Microsoft`, `Windows`, `Update`, `Intel`, `AMD`, `NVIDIA`). |
@@ -101,7 +102,7 @@ These non-manifest actions handle Windows services, power schemes, runtime proce
 
 ## 4. Evidence Boundaries & Open Validation
 
-- **Verified by automated tests (`316` tests in `SystemOptimizer.Tests`):**
+- **Verified by automated tests (`329` tests in `SystemOptimizer.Tests`):**
   - Multi-registry capture, apply, verify, rollback, sibling preservation, external-change conflict blocking, and durable manifest persistence across restarts (including `core.audio-latency` and `core.auto-game-mode`).
   - `SafetyCore` exception propagation, single confirmation / `skipConfirmation`, nested re-entrant safety-scope deduplication, empty `dryRunInfo` fallback to restore points, and real `StateSnapshotService.BackupDirectory` snapshot creation.
   - WCAG 2.1 contrast ratios for both `Tokens.xaml` and `HighContrast.xaml`, zero hardcoded `#hex` colors across `MainWindow.xaml`, `Views/*.xaml`, and `Components/*.xaml`, reduced-motion and OS High Contrast helpers.

@@ -363,6 +363,40 @@
                     BorderBrush="{DynamicResource BorderSubtle}"
                     BorderThickness="1"
                     Padding="16,14"
+                    Margin="0,0,0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{DynamicResource BgSecondary}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center">
+                        <Path Data="{StaticResource Icon.Refresh}" Stroke="{DynamicResource AccentPrimary}" StrokeThickness="1.5" Fill="Transparent" Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <TextBlock Text="Look for Updates Once a Day"
+                                   Style="{StaticResource HeadingSmall}"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock Text="When Zero Inertia opens, it asks GitHub for the newest version number and shows a notice if there is an update. Nothing is downloaded or installed by itself."
+                                   Style="{StaticResource Body}"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <components:ToggleSwitch x:Name="UpdateCheckToggle"
+                                             Grid.Column="2"
+                                             VerticalAlignment="Center"
+                                             Toggled="UpdateCheckToggle_Toggled"
+                                             AutomationProperties.Name="Look for Updates Once a Day"/>
+                </Grid>
+            </Border>
+
+            <Border Tag="Cat:Behavior"
+                    Background="{DynamicResource BgTertiary}"
+                    CornerRadius="{StaticResource RadiusMedium}"
+                    BorderBrush="{DynamicResource BorderSubtle}"
+                    BorderThickness="1"
+                    Padding="16,14"
                     Margin="0,0,0,24">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -377,7 +411,7 @@
                         <TextBlock Text="Reset App Preferences"
                                    Style="{StaticResource HeadingSmall}"
                                    Foreground="{DynamicResource TextPrimary}"/>
-                        <TextBlock Text="Restore theme, tray behavior, online icon opt-in, and Overlay Studio settings to factory defaults"
+                        <TextBlock Text="Restore theme, tray behavior, online icon opt-in, update checks, and Overlay Studio settings to factory defaults"
                                    Style="{StaticResource Body}"
                                    Foreground="{DynamicResource TextSecondary}"
                                    TextWrapping="Wrap"
@@ -946,7 +980,24 @@
                         </StackPanel>
                     </Grid>
                     <Border Height="1" Background="{DynamicResource BorderSubtle}" Margin="0,14,0,12"/>
+                    <TextBlock x:Name="UpdateStatusText"
+                               Visibility="Collapsed"
+                               Style="{StaticResource Body}"
+                               Foreground="{DynamicResource TextSecondary}"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,12"
+                               AutomationProperties.LiveSetting="Polite"/>
                     <WrapPanel>
+                        <Border Margin="0,0,8,0">
+                            <Button x:Name="CheckUpdatesBtn"
+                                    Content="CHECK FOR UPDATES"
+                                    Style="{StaticResource GhostButton}"
+                                    MinWidth="156"
+                                    Margin="0"
+                                    Click="CheckUpdates_Click"
+                                    ToolTip="Ask GitHub whether a newer version of Zero Inertia is available"
+                                    AutomationProperties.Name="Check for Zero Inertia Updates"/>
+                        </Border>
                         <Border Margin="0,0,8,0">
                             <Button x:Name="OpenLogsFolderBtn"
                                     Content="OPEN LOGS FOLDER"

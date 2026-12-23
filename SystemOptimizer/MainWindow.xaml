@@ -194,7 +194,30 @@
                 </Border>
 
                 <!-- VIEW HOST -->
-                <ContentControl x:Name="ViewHost" Grid.Column="1" Margin="0" Focusable="False"/>
+                <DockPanel Grid.Column="1">
+                    <!-- UPDATE NOTICE -->
+                    <Border x:Name="UpdateNotice"
+                            DockPanel.Dock="Top"
+                            Visibility="Collapsed"
+                            Background="{DynamicResource BgSecondary}"
+                            BorderBrush="{DynamicResource AccentPrimary}"
+                            BorderThickness="0,0,0,1"
+                            Padding="24,10">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                                <Button x:Name="UpdateNoticeYesBtn" Style="{StaticResource PrimaryButton}" Click="UpdateNoticeYes_Click"/>
+                                <Button x:Name="UpdateNoticeNoBtn" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="UpdateNoticeNo_Click"/>
+                            </StackPanel>
+                            <TextBlock x:Name="UpdateNoticeText"
+                                       Style="{StaticResource Body}"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Center"
+                                       AutomationProperties.LiveSetting="Polite"/>
+                        </DockPanel>
+                    </Border>
+                    <ContentControl x:Name="ViewHost" Margin="0" Focusable="False"/>
+                </DockPanel>
 
                 <!-- TOAST NOTIFICATION -->
                 <Border x:Name="ToastBanner"
