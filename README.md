@@ -25,7 +25,7 @@ Zero Inertia changes Windows settings. Create a restore point first and try one 
 - **Durable Recoverable Tweaks (`53` `IAsyncTweakAction` actions)**
   - **1 Classic Context Menu action** (`shell.classic-context-menu`, Windows 11 HKCU CLSID default value; never restarts Explorer).
   - **9 Core migrated pure-registry tweaks** (`CoreRegistryCatalog`): Kill Copilot & Recall, Pause Windows Updates, Disable Taskbar Clutter, Optimize Visual Effects, Disable Sticky Keys, Edge Background Killer, Startup Apps Manager, Audio Latency Stripper (`core.audio-latency`), and Auto-Game Detector (`core.auto-game-mode`).
-  - **43 WinUtil offline pure-registry tweaks** (`WinUtilCatalog`, ported from Chris Titus Tech WinUtil v26.11.13 across **7** Essential, **24** Preferences, **10** Advanced, and **2** Windows Update policies, with `Minimal` / `Standard` / `Advanced` presets).
+  - **43 WinUtil offline pure-registry tweaks** (`WinUtilCatalog`, across **7** Essential, **24** Preferences, **10** Advanced, and **2** Windows Update policies, with `Minimal` / `Standard` / `Advanced` presets).
   - All 53 actions capture typed original registry values and missing keys before mutation, verify post-write state, roll back automatically on mid-apply failure, preserve unrelated sibling values, and refuse to overwrite externally modified values during restore.
 - **System & Maintenance Actions (`16` `ITweakAction` actions)**
   - Routed through `SafetyCore.ExecuteWithSafetyResultAsync` with single confirmation, structured audit logs, and checked targeted backups or a System Restore point (if neither can be made, Advanced/Expert actions ask before continuing and Safe actions record that they ran without a backup); failed commands are reported as failures; lockable via `MutationAvailability.IsUnlocked = false` for strict containment testing.
@@ -186,7 +186,7 @@ Zero Inertia is open source under the [GNU GPL v3.0](LICENSE). You may use, chan
 
 ## Third-Party Attribution
 
-- Offline registry tweak definitions, package catalog metadata (`winutil_applications.json`), and DNS provider presets incorporate catalog structure adapted from [Chris Titus Tech's WinUtil](https://github.com/ChrisTitusTech/winutil) (MIT License).
+Third-party parts and their licenses are listed in [NOTICES.md](NOTICES.md).
 
 ---
 

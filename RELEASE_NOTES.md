@@ -9,7 +9,7 @@
 - **53 Durable Recoverable Registry Tweaks (`IAsyncTweakAction`)**
   - **1** Windows 11 Classic Context Menu action (`shell.classic-context-menu`) that preserves missing ancestors and siblings without terminating Explorer.
   - **9** Core migrated pure-registry actions (`CoreRegistryCatalog`), including newly migrated `Audio Latency Stripper` (`core.audio-latency`) and `Auto-Game Detector` (`core.auto-game-mode`) alongside Copilot & Recall, Windows Updates deferral, Taskbar Clutter, Visual Effects, Sticky Keys, Edge Background Killer, and Startup Delay.
-  - **43** offline pure-registry actions ported from Chris Titus Tech WinUtil (v26.11.13) across **7** Essential, **24** Preferences, **10** Advanced, and **2** Windows Update policies, with `Minimal`, `Standard`, and `Advanced` presets.
+  - **43** offline pure-registry actions (`WinUtilCatalog`) across **7** Essential, **24** Preferences, **10** Advanced, and **2** Windows Update policies, with `Minimal`, `Standard`, and `Advanced` presets.
   - Every recoverable action captures typed pre-write snapshots and missing keys in checksummed manifests (`%LOCALAPPDATA%\ZeroInertia\recovery\`), verifies writes, rolls back automatically on failure, and blocks restoration if an external tool modified the target value.
 - **16 Audited System & Maintenance Tweaks (`ITweakAction`)**
   - Executed through `SafetyCore.ExecuteWithSafetyResultAsync` with re-entrancy-safe single confirmation, structured audit logging (with bounded atomic file-replace retry), and checked pre-action backups or a Windows System Restore point; Advanced/Expert actions ask before running when no backup could be made, and failed commands are reported as failures.

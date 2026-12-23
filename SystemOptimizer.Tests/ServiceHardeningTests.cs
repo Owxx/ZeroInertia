@@ -321,9 +321,9 @@ public class ServiceHardeningTests
     [TestMethod]
     public void PackageIconService_BuildCandidateIconUrls_AndSanitizeKey()
     {
-        var ghUrls = PackageIconService.BuildCandidateIconUrls("https://github.com/ChrisTitusTech/winutil");
+        var ghUrls = PackageIconService.BuildCandidateIconUrls("https://github.com/Owxx/ZeroInertia");
         Assert.AreEqual(4, ghUrls.Count);
-        Assert.AreEqual("https://github.com/ChrisTitusTech.png?size=64", ghUrls[0].ToString());
+        Assert.AreEqual("https://github.com/Owxx.png?size=64", ghUrls[0].ToString());
         Assert.IsTrue(ghUrls.Any(u => u.Host.Equals("t2.gstatic.com", StringComparison.OrdinalIgnoreCase)));
         Assert.IsTrue(ghUrls.Any(u => u.Host.Equals("www.google.com", StringComparison.OrdinalIgnoreCase)));
         Assert.IsTrue(ghUrls.Any(u => u.Host.Equals("icons.duckduckgo.com", StringComparison.OrdinalIgnoreCase)));

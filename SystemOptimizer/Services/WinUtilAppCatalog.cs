@@ -16,7 +16,7 @@ public sealed record WinUtilAppDefinition(
     [property: JsonPropertyName("foss")] bool IsFoss);
 
 /// <summary>
-/// Embedded 239-application WinGet/Chocolatey catalog ported from Chris Titus Tech WinUtil (v26.11.13).
+/// Embedded 239-application WinGet/Chocolatey catalog adapted from WinUtil (v26.11.13, see NOTICES.md).
 /// </summary>
 public static class WinUtilAppCatalog
 {

@@ -8,7 +8,7 @@ public sealed class WinUtilRegistryTweakAction(RegistryTweakSpec spec, RegistryT
 
 /// <summary>
 /// Offline-safe, pure-registry tweaks, preference toggles, Windows Update policies, and presets
-/// ported from Chris Titus Tech WinUtil (v26.11.13) onto ZeroInertia's durable recovery architecture.
+/// adapted from WinUtil (v26.11.13, see NOTICES.md) onto ZeroInertia's durable recovery architecture.
 /// </summary>
 public static class WinUtilCatalog
 {

@@ -28,7 +28,7 @@ public static class NetworkService
     }
 
     /// <summary>
-    /// Complete 8-provider DNS catalog ported from Chris Titus Tech WinUtil (v26.11.13).
+    /// Complete 8-provider DNS catalog adapted from WinUtil (v26.11.13, see NOTICES.md).
     /// </summary>
     public static IReadOnlyList<DnsProfile> WinUtilDnsProfiles { get; } =
     [
